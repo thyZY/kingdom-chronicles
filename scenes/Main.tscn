@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c8nndb1s4g4p7"]
+
+[ext_resource type="Script" uid="uid://dcyc6bneyv40t" path="res://scripts/HexGrid.gd" id="1_hexgrid"]
+[ext_resource type="Script" uid="uid://dcg8esqdncxd0" path="res://scripts/MapCamera.gd" id="2_mapcamera"]
+
+[node name="Main" type="Node2D" unique_id=1409264694]
+
+[node name="HexGrid" type="Node2D" parent="." unique_id=644576654]
+script = ExtResource("1_hexgrid")
+
+
+[node name="MapCamera" type="Camera2D" parent="." unique_id=1925083563]
+position = Vector2(512, 300)
+script = ExtResource("2_mapcamera")

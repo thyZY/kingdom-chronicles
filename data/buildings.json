@@ -1,0 +1,844 @@
+{
+  "market": {
+    "id": "market",
+    "scope": "CITY",
+    "name": "市场",
+    "category": "economy",
+    "max_level": 3,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 25,
+          "iron": 10,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": 10,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 0, "iron": 0, "horse": 0, "crystal": 0, "science": 0 },
+        "pillage_reward": {
+          "resources": {
+            "gold": 60
+          }
+        },
+        "defense_bonus_ratio": 0.01
+      },
+      "2": {
+        "cost": {
+          "gold": 40,
+          "iron": 15,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": 25,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 0, "iron": 0, "horse": 0, "crystal": 0, "science": 0 }
+      },
+      "3": {
+        "cost": {
+          "gold": 60,
+          "iron": 25,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": 40,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 0, "iron": 0, "horse": 0, "crystal": 0, "science": 0 }
+      }
+    }
+  },
+  "province_marketplace": {
+    "id": "province_marketplace",
+    "scope": "PROVINCE",
+    "name": "市集",
+    "category": "economy",
+    "max_level": 1,
+    "icon_path": "",
+    "max_per_city": 1,
+    "levels": {
+      "1": {
+        "cost": {"gold": 100, "iron": 0, "horse": 0, "crystal": 0, "science": 0},
+        "income": {"gold": 12, "iron": 0, "horse": 0, "crystal": 0, "science": 0},
+        "pillage_reward": {"resources": {"gold": 60}},
+        "defense_bonus_ratio": 0.01,
+        "effect_text": "每回合金钱 +12；可被掠夺"
+      }
+    }
+  },
+  "farm": {
+    "id": "farm",
+    "scope": "PROVINCE",
+    "name": "农田",
+    "category": "economy",
+    "max_level": 1,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 80,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -1,
+          "housing": 2
+        },
+        "river_or_lake_bonus": {
+          "housing": 1
+        },
+        "defense_bonus_ratio": 0.005,
+        "pillage_reward": {
+          "resources": {},
+          "heal_hp": 30
+        },
+        "effect_text": "住房 +2（临河/临湖额外 +1）"
+      }
+    }
+  },
+  "housing": {
+    "id": "housing",
+    "scope": "CITY",
+    "name": "民居",
+    "category": "economy",
+    "max_level": 3,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 20,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -2,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 2, "iron": 0, "horse": 0, "crystal": 0, "science": 0 },
+        "housing_bonus": 5,
+        "effect_text": "住房 +5"
+      },
+      "2": {
+        "cost": {
+          "gold": 35,
+          "iron": 10,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -3,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 3, "iron": 0, "horse": 0, "crystal": 0, "science": 0 },
+        "housing_bonus": 10,
+        "effect_text": "住房 +10"
+      },
+      "3": {
+        "cost": {
+          "gold": 50,
+          "iron": 20,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -5,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 5, "iron": 0, "horse": 0, "crystal": 0, "science": 0 },
+        "housing_bonus": 16,
+        "effect_text": "住房 +16"
+      }
+    }
+  },
+  "blacksmith": {
+    "id": "blacksmith",
+    "scope": "CITY",
+    "name": "铁匠铺",
+    "category": "economy",
+    "max_level": 3,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 15,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -3,
+          "iron": 4,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 3, "iron": 0, "horse": 0, "crystal": 0, "science": 0 }
+      },
+      "2": {
+        "cost": {
+          "gold": 20,
+          "iron": 20,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -5,
+          "iron": 8,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 5, "iron": 0, "horse": 0, "crystal": 0, "science": 0 }
+      },
+      "3": {
+        "cost": {
+          "gold": 35,
+          "iron": 30,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -8,
+          "iron": 16,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 8, "iron": 0, "horse": 0, "crystal": 0, "science": 0 }
+      }
+    }
+  },
+  "stable": {
+    "id": "stable",
+    "scope": "CITY",
+    "name": "马场",
+    "category": "economy",
+    "max_level": 3,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 15,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -2,
+          "iron": 0,
+          "horse": 5,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 2, "iron": 0, "horse": 0, "crystal": 0, "science": 0 }
+      },
+      "2": {
+        "cost": {
+          "gold": 20,
+          "iron": 0,
+          "horse": 25,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -4,
+          "iron": 0,
+          "horse": 10,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 4, "iron": 0, "horse": 0, "crystal": 0, "science": 0 }
+      },
+      "3": {
+        "cost": {
+          "gold": 35,
+          "iron": 0,
+          "horse": 35,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -7,
+          "iron": 0,
+          "horse": 20,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 7, "iron": 0, "horse": 0, "crystal": 0, "science": 0 }
+      }
+    }
+  },
+  "magic_academy": {
+    "id": "magic_academy",
+    "scope": "CITY",
+    "name": "魔法学院",
+    "category": "economy",
+    "max_level": 3,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 18,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -3,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 3,
+          "science": 0
+        },
+        "maintenance": { "gold": 3, "iron": 0, "horse": 0, "crystal": 0, "science": 0 }
+      },
+      "2": {
+        "cost": {
+          "gold": 24,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 15,
+          "science": 0
+        },
+        "income": {
+          "gold": -5,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 7,
+          "science": 0
+        },
+        "maintenance": { "gold": 5, "iron": 0, "horse": 0, "crystal": 0, "science": 0 }
+      },
+      "3": {
+        "cost": {
+          "gold": 36,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 25,
+          "science": 0
+        },
+        "income": {
+          "gold": -8,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 14,
+          "science": 0
+        },
+        "maintenance": { "gold": 8, "iron": 0, "horse": 0, "crystal": 0, "science": 0 }
+      }
+    }
+  },
+  "wall": {
+    "id": "wall",
+    "scope": "CITY",
+    "name": "城墙",
+    "category": "defense",
+    "max_level": 3,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 95,
+          "iron": 25,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -2,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 2, "iron": 0, "horse": 0, "crystal": 0, "science": 0 },
+        "hp": 80,
+        "attack": 25,
+        "repair_turns": 3,
+        "repair_cost": {
+          "gold": 25,
+          "iron": 5,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "damage_type": "physical"
+      },
+      "2": {
+        "cost": {
+          "gold": 155,
+          "iron": 40,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -6,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 6, "iron": 0, "horse": 0, "crystal": 0, "science": 0 },
+        "hp": 150,
+        "attack": 38,
+        "repair_turns": 5,
+        "repair_cost": {
+          "gold": 45,
+          "iron": 20,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "damage_type": "physical"
+      },
+      "3": {
+        "cost": {
+          "gold": 210,
+          "iron": 70,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -10,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "maintenance": { "gold": 10, "iron": 0, "horse": 0, "crystal": 0, "science": 0 },
+        "hp": 240,
+        "attack": 44,
+        "repair_turns": 6,
+        "repair_cost": {
+          "gold": 80,
+          "iron": 35,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "damage_type": "physical"
+      }
+    }
+  },
+  "pasture": {
+    "id": "pasture",
+    "scope": "PROVINCE",
+    "name": "牧场",
+    "category": "economy",
+    "max_level": 1,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 120,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -2,
+          "iron": 0,
+          "horse": 6,
+          "crystal": 0,
+          "science": 0
+        },
+        "pillage_reward": {
+          "resources": {
+            "horse": 30
+          }
+        },
+        "defense_bonus_ratio": 0.01
+      }
+    }
+  },
+  "iron_mine": {
+    "id": "iron_mine",
+    "scope": "PROVINCE",
+    "name": "铁矿山",
+    "category": "economy",
+    "max_level": 1,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 150,
+          "iron": 30,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -2,
+          "iron": 6,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "pillage_reward": {
+          "resources": {
+            "iron": 24
+          }
+        },
+        "defense_bonus_ratio": 0.01
+      }
+    }
+  },
+  "academy": {
+    "id": "academy",
+    "scope": "PROVINCE",
+    "name": "学院",
+    "category": "economy",
+    "max_level": 1,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 150,
+          "iron": 40,
+          "crystal": 30,
+          "horse": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -3,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 3
+        },
+        "pillage_reward": {
+          "resources": {
+            "science": 20
+          }
+        },
+        "defense_bonus_ratio": 0.015
+      }
+    }
+  },
+  "crystal_mine": {
+    "id": "crystal_mine",
+    "scope": "PROVINCE",
+    "name": "魔石矿山",
+    "category": "economy",
+    "max_level": 1,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 150,
+          "iron": 40,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -3,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 5,
+          "science": 0
+        },
+        "pillage_reward": {
+          "resources": {
+            "crystal": 25
+          }
+        },
+        "defense_bonus_ratio": 0.01
+      }
+    }
+  },
+  "saltpeter_mine": {
+    "id": "saltpeter_mine",
+    "scope": "PROVINCE",
+    "name": "硝石矿山",
+    "category": "economy",
+    "max_level": 1,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 160,
+          "iron": 50,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -4,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0,
+          "saltpeter": 5
+        },
+        "pillage_reward": {
+          "resources": {
+            "saltpeter": 25
+          }
+        },
+        "defense_bonus_ratio": 0.01
+      }
+    }
+  },
+  "barracks": {
+    "id": "barracks",
+    "scope": "PROVINCE",
+    "name": "军营",
+    "category": "province",
+    "max_level": 1,
+    "max_per_city": 1,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 130,
+          "iron": 30,
+          "horse": 0,
+          "crystal": 25,
+          "science": 0
+        },
+        "income": {
+          "gold": -4,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "infantry_start_level_bonus": 1,
+        "infantry_production_slot_bonus": 1,
+        "land_unit_capacity_bonus": 1,
+        "friendly_garrison_damage_reduction_percent": 5,
+        "city_defense_bonus_percent": 3,
+        "defense_bonus_ratio": 0.03,
+        "pillage_reward": {
+          "resources": {
+            "gold": 50,
+            "iron": 5,
+            "crystal": 5
+          }
+        }
+      }
+    }
+  },
+  "province_stable": {
+    "id": "province_stable",
+    "scope": "PROVINCE",
+    "name": "马厩",
+    "category": "province",
+    "max_level": 1,
+    "max_per_city": 1,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 120,
+          "iron": 20,
+          "horse": 30,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -3,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "unlock_cavalry_production": true,
+        "cavalry_production_slot_bonus": 1,
+        "land_unit_capacity_bonus": 1,
+        "city_defense_bonus_percent": 2,
+        "defense_bonus_ratio": 0.02,
+        "pillage_reward": {
+          "resources": {
+            "gold": 30,
+            "horse": 6,
+            "iron": 5
+          }
+        }
+      }
+    }
+  },
+  "workshop": {
+    "id": "workshop",
+    "scope": "PROVINCE",
+    "name": "工坊",
+    "category": "province",
+    "max_level": 1,
+    "max_per_city": 1,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 115,
+          "iron": 35,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "income": {
+          "gold": -3,
+          "iron": 0,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0
+        },
+        "unlock_ranged_production": true,
+        "ranged_production_slot_bonus": 1,
+        "land_unit_capacity_bonus": 1,
+        "city_defense_bonus_percent": 2,
+        "defense_bonus_ratio": 0.02,
+        "pillage_reward": {
+          "resources": {
+            "gold": 23,
+            "iron": 7
+          }
+        }
+      }
+    }
+  },
+  "township": {
+    "id": "township",
+    "scope": "PROVINCE",
+    "name": "乡镇",
+    "category": "province_township",
+    "max_level": 2,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 180,
+          "iron": 30,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0,
+          "saltpeter": 0
+        },
+        "maintenance": {
+          "gold": 0
+        },
+        "income": {
+          "gold": 15,
+          "housing": 8
+        },
+        "river_or_lake_bonus": {
+          "housing": 2
+        },
+        "hp": 80,
+        "city_defense_bonus_percent": 10,
+        "city_inner_building_slot_bonus": 2,
+        "inner_building_production_slot_bonus": 1,
+        "engineer_production_slot_bonus": 1,
+        "facility_land_capacity_bonus": 1
+      }
+    }
+  },
+  "wooden_fort": {
+    "id": "wooden_fort",
+    "scope": "PROVINCE",
+    "name": "木制堡垒",
+    "category": "province_defense",
+    "max_level": 1,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 40,
+          "iron": 160,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0,
+          "saltpeter": 0
+        },
+        "maintenance": {
+          "gold": 5,
+          "iron": 1
+        },
+        "hp": 300,
+        "range": 2,
+        "primary_damage": 35,
+        "extra_target_count": 3,
+        "extra_damage_min_ratio": 0.25,
+        "extra_damage_max_ratio": 0.45,
+        "extra_damage_total_cap": 30,
+        "visible_turn_delay": 0,
+        "ready_turn_delay": 1
+      }
+    }
+  },
+  "bastion": {
+    "id": "bastion",
+    "scope": "PROVINCE",
+    "name": "棱堡",
+    "category": "province_defense",
+    "max_level": 1,
+    "icon_path": "",
+    "levels": {
+      "1": {
+        "cost": {
+          "gold": 120,
+          "iron": 350,
+          "horse": 0,
+          "crystal": 0,
+          "science": 0,
+          "saltpeter": 0
+        },
+        "maintenance": {
+          "gold": 6,
+          "iron": 2
+        },
+        "hp": 550,
+        "range": 3,
+        "primary_damage": 40,
+        "extra_target_count": 4,
+        "extra_damage_min_ratio": 0.3,
+        "extra_damage_max_ratio": 0.55,
+        "extra_damage_total_cap": 77,
+        "visible_turn_delay": 2,
+        "ready_turn_delay": 3,
+        "city_level_required": 5
+      }
+    }
+  }
+}

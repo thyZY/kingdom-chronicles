@@ -1,0 +1,13 @@
+{
+  "default_skill_icon": "res://assets/ui/general_skills/default_skill.png",
+  "icons": {
+    "player_commander_0": "res://assets/ui/general_skills/player_aura.png",
+    "player_commander_1": "res://assets/ui/general_skills/unit_mastery.png",
+    "player_commander_2": "res://assets/ui/general_skills/defensive_tactics.png",
+    "narr_jaye_0": "res://assets/ui/general_skills/revenge_sword.png",
+    "narr_jaye_1": "res://assets/ui/general_skills/unyielding.png",
+    "narr_jaye_2": "res://assets/ui/general_skills/lord.png",
+    "narr_jaye_3": "res://assets/ui/general_skills/jungle_warfare.png",
+    "narr_jaye_4": "res://assets/ui/general_skills/defensive_tactics.png"
+  }
+}

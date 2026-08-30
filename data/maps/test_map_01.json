@@ -1,0 +1,435 @@
+{
+  "name": "test_map_01",
+  "layout": "pointy_top",
+  "coordinate_system": "axial",
+  "width": 10,
+  "height": 8,
+  "tiles": [
+	{ "q": 0, "r": 0, "terrain": "plain" },
+	{ "q": 1, "r": 0, "terrain": "lake" },
+	{ "q": 2, "r": 0, "terrain": "plain" },
+	{ "q": 3, "r": 0, "terrain": "plain" },
+	{ "q": 4, "r": 0, "terrain": "forest" },
+	{ "q": 5, "r": 0, "terrain": "forest_hill" },
+	{ "q": 6, "r": 0, "terrain": "mountain" },
+	{ "q": 7, "r": 0, "terrain": "mountain" },
+	{ "q": 8, "r": 0, "terrain": "forest_hill" },
+	{ "q": 9, "r": 0, "terrain": "plain" },
+
+	{ "q": 0, "r": 1, "terrain": "lake" },
+	{ "q": 1, "r": 1, "terrain": "plain" },
+	{ "q": 2, "r": 1, "terrain": "plain" },
+	{ "q": 3, "r": 1, "terrain": "forest" },
+	{ "q": 4, "r": 1, "terrain": "forest" },
+	{ "q": 5, "r": 1, "terrain": "rainforest_hill" },
+	{ "q": 6, "r": 1, "terrain": "rainforest_hill" },
+	{ "q": 7, "r": 1, "terrain": "mountain" },
+	{ "q": 8, "r": 1, "terrain": "plain" },
+	{ "q": 9, "r": 1, "terrain": "plain" },
+
+	{ "q": 0, "r": 2, "terrain": "plain" },
+	{ "q": 1, "r": 2, "terrain": "plain" },
+	{ "q": 2, "r": 2, "terrain": "plain", "road": true },
+	{ "q": 3, "r": 2, "terrain": "plain", "road": true },
+	{ "q": 4, "r": 2, "terrain": "forest" },
+	{ "q": 5, "r": 2, "terrain": "hill" },
+	{ "q": 6, "r": 2, "terrain": "plain" },
+	{ "q": 7, "r": 2, "terrain": "plain" },
+	{ "q": 8, "r": 2, "terrain": "plain" },
+	{ "q": 9, "r": 2, "terrain": "ocean_shallow" },
+
+	{ "q": 0, "r": 3, "terrain": "plain" },
+	{ "q": 1, "r": 3, "terrain": "forest" },
+	{ "q": 2, "r": 3, "terrain": "plain", "road": true },
+	{ "q": 3, "r": 3, "terrain": "city", "road": true },
+	{ "q": 4, "r": 3, "terrain": "forest", "road": true },
+	{ "q": 5, "r": 3, "terrain": "plain" },
+	{ "q": 6, "r": 3, "terrain": "plain" },
+	{ "q": 7, "r": 3, "terrain": "rainforest" },
+	{ "q": 8, "r": 3, "terrain": "ocean_shallow" },
+	{ "q": 9, "r": 3, "terrain": "ocean_deep" },
+
+	{ "q": 0, "r": 4, "terrain": "forest" },
+	{ "q": 1, "r": 4, "terrain": "forest" },
+	{ "q": 2, "r": 4, "terrain": "plain" },
+	{ "q": 3, "r": 4, "terrain": "plain", "road": true },
+	{ "q": 4, "r": 4, "terrain": "plain", "road": true },
+	{ "q": 5, "r": 4, "terrain": "plain", "road": true },
+	{ "q": 6, "r": 4, "terrain": "rainforest" },
+	{ "q": 7, "r": 4, "terrain": "rainforest" },
+	{ "q": 8, "r": 4, "terrain": "ocean_shallow" },
+	{ "q": 9, "r": 4, "terrain": "ocean_shallow" },
+
+	{ "q": 0, "r": 5, "terrain": "rainforest" },
+	{ "q": 1, "r": 5, "terrain": "forest" },
+	{ "q": 2, "r": 5, "terrain": "plain" },
+	{ "q": 3, "r": 5, "terrain": "plain" },
+	{ "q": 4, "r": 5, "terrain": "plain" },
+	{ "q": 5, "r": 5, "terrain": "plain", "road": true },
+	{ "q": 6, "r": 5, "terrain": "city" },
+	{ "q": 7, "r": 5, "terrain": "plain", "road": true },
+	{ "q": 8, "r": 5, "terrain": "plain" },
+	{ "q": 9, "r": 5, "terrain": "plain" },
+
+	{ "q": 0, "r": 6, "terrain": "rainforest" },
+	{ "q": 1, "r": 6, "terrain": "city" },
+	{ "q": 2, "r": 6, "terrain": "hill" },
+	{ "q": 3, "r": 6, "terrain": "hill" },
+	{ "q": 4, "r": 6, "terrain": "plain" },
+	{ "q": 5, "r": 6, "terrain": "plain" },
+	{ "q": 6, "r": 6, "terrain": "plain", "road": true },
+	{ "q": 7, "r": 6, "terrain": "plain" },
+	{ "q": 8, "r": 6, "terrain": "forest" },
+	{ "q": 9, "r": 6, "terrain": "plain" },
+
+	{ "q": 0, "r": 7, "terrain": "plain" },
+	{ "q": 1, "r": 7, "terrain": "hill" },
+	{ "q": 2, "r": 7, "terrain": "mountain" },
+	{ "q": 3, "r": 7, "terrain": "mountain" },
+	{ "q": 4, "r": 7, "terrain": "hill" },
+	{ "q": 5, "r": 7, "terrain": "plain" },
+	{ "q": 6, "r": 7, "terrain": "plain" },
+	{ "q": 7, "r": 7, "terrain": "forest" },
+	{ "q": 8, "r": 7, "terrain": "forest" },
+	{ "q": 9, "r": 7, "terrain": "city" }
+  ],
+  "edges": [
+	{
+	  "from": [3, 3],
+	  "to": [4, 3],
+	  "type": "river",
+	  "bridge": true
+	},
+	{
+	  "from": [4, 3],
+	  "to": [4, 4],
+	  "type": "river",
+	  "bridge": true
+	},
+	{
+	  "from": [5, 4],
+	  "to": [5, 5],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [2, 7],
+	  "to": [2, 6],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [2, 6],
+	  "to": [3, 6],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [3, 6],
+	  "to": [4, 6],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [4, 6],
+	  "to": [4, 5],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [4, 5],
+	  "to": [5, 5],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [5, 4],
+	  "to": [6, 4],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [6, 4],
+	  "to": [6, 3],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [6, 3],
+	  "to": [7, 3],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [7, 3],
+	  "to": [7, 2],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [7, 2],
+	  "to": [8, 2],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [3, 6],
+	  "to": [3, 5],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [3, 5],
+	  "to": [2, 5],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [2, 5],
+	  "to": [1, 5],
+	  "type": "river",
+	  "bridge": false
+	},
+	{
+	  "from": [1, 5],
+	  "to": [0, 5],
+	  "type": "river",
+	  "bridge": false
+	}
+  ],
+  "cities": [
+	{
+	  "id": "kingdom_capital",
+	  "name": "唐纳德斯克",
+	  "q": 3,
+	  "r": 3,
+	  "owner": "kingdom",
+	  "base_terrain": "plain",
+	  "is_capital": true,
+	  "city_type": "kingdom_capital",
+	  "max_city_level": 6,
+	  "city_level": 4,
+	  "defense_level": 4,
+	  "defense_hp": 240,
+	  "defense_max_hp": 240,
+	  "is_besieged": false,
+	  "income": {
+		"gold": 30,
+		"iron": 0,
+		"horse": 0,
+		"crystal": 0
+	  },
+	  "buildings": {
+		"market": 0,
+		"housing": 0,
+		"blacksmith": 0,
+		"stable": 0,
+		"magic_academy": 0
+	  }
+	},
+	{
+	  "id": "clan_city",
+	  "name": "氏族据点",
+	  "q": 6,
+	  "r": 5,
+	  "owner": "clan",
+	  "base_terrain": "plain",
+	  "is_capital": false,
+	  "city_type": "clan_stronghold",
+	  "max_city_level": 4,
+	  "city_level": 3,
+	  "defense_level": 3,
+	  "defense_hp": 160,
+	  "defense_max_hp": 160,
+	  "is_besieged": false,
+	  "income": {
+		"gold": 25,
+		"iron": 0,
+		"horse": 0,
+		"crystal": 0
+	  },
+	  "buildings": {
+		"market": 0,
+		"housing": 0,
+		"blacksmith": 0,
+		"stable": 0,
+		"magic_academy": 0
+	  }
+	},
+	{
+	  "id": "neutral_town",
+	  "name": "中立城镇",
+	  "q": 1,
+	  "r": 6,
+	  "owner": "neutral",
+	  "base_terrain": "hill",
+	  "is_capital": false,
+	  "city_type": "neutral_town",
+	  "max_city_level": 3,
+	  "city_level": 2,
+	  "defense_level": 2,
+	  "defense_hp": 110,
+	  "defense_max_hp": 110,
+	  "is_besieged": false,
+	  "income": {
+		"gold": 15,
+		"iron": 0,
+		"horse": 0,
+		"crystal": 0
+	  },
+	  "buildings": {
+		"market": 0,
+		"housing": 0,
+		"blacksmith": 0,
+		"stable": 0,
+		"magic_academy": 0,
+		"wall": 1
+	  }
+	},
+	{
+	  "id": "kingdom_outpost",
+	  "name": "\u738b\u56fd\u636e\u70b9",
+	  "q": 9,
+	  "r": 7,
+	  "owner": "kingdom",
+	  "base_terrain": "hill",
+	  "is_capital": false,
+	  "city_type": "kingdom_outpost",
+	  "max_city_level": 1,
+	  "city_level": 1,
+	  "defense_level": 1,
+	  "defense_hp": 60,
+	  "defense_max_hp": 60,
+	  "is_besieged": false,
+	  "income": {
+		"gold": 10,
+		"iron": 0,
+		"horse": 0,
+		"crystal": 0
+	  },
+	  "buildings": {
+		"market": 0,
+		"housing": 0,
+		"blacksmith": 0,
+		"stable": 0,
+		"magic_academy": 0
+	  }
+	}
+  ],
+  "initial_units": [
+	{ "unit_id": "kingdom_militia", "q": 3, "r": 3 },
+	{ "unit_id": "kingdom_militia", "q": 5, "r": 6 },
+	{ "unit_id": "provincial_cavalry", "q": 5, "r": 4 },
+	{ "unit_id": "provincial_cavalry", "q": 5, "r": 5 },
+	{ "unit_id": "novice_archer", "q": 4, "r": 4 },
+	{ "unit_id": "novice_archer", "q": 4, "r": 3 },
+	{ "unit_id": "novice_archer", "q": 4, "r": 5 },
+
+	{
+	  "unit_id": "engineer",
+	  "q": 2,
+	  "r": 1,
+	  "road_build_charges_remaining": 1
+	},
+
+	{ "unit_id": "clan_warrior", "q": 6, "r": 5 },
+	{ "unit_id": "clan_warrior", "q": 6, "r": 6 },
+	{ "unit_id": "clan_warrior", "q": 6, "r": 7 },
+	{ "unit_id": "clan_archer", "q": 7, "r": 4 },
+	{ "unit_id": "clan_archer", "q": 7, "r": 5 },
+	{ "unit_id": "clan_raider", "q": 6, "r": 4 },
+	{ "unit_id": "clan_warrior", "q": 2, "r": 2 }
+  ],
+  "provinces": [
+	{
+	  "province_id": "province_kingdom_01",
+	  "name": "首都特区",
+	  "city_key": "kingdom_capital",
+	  "owner": "kingdom",
+	  "tiles": [
+		{ "q": 2, "r": 2 },
+		{ "q": 2, "r": 3 },
+		{ "q": 2, "r": 4 },
+		{ "q": 3, "r": 2 },
+		{ "q": 3, "r": 4 },
+		{ "q": 4, "r": 3 },
+		{ "q": 4, "r": 4 },
+		{ "q": 1, "r": 1 },
+		{ "q": 1, "r": 2 },
+		{ "q": 1, "r": 3 },
+		{ "q": 1, "r": 4 },
+		{ "q": 2, "r": 1 },
+		{ "q": 2, "r": 0 },
+		{ "q": 3, "r": 1 },
+		{ "q": 3, "r": 0 },
+		{ "q": 4, "r": 1 },
+		{ "q": 4, "r": 2 },
+		{ "q": 4, "r": 0 },
+		{ "q": 2, "r": 5 },
+		{ "q": 3, "r": 5 },
+		{ "q": 4, "r": 5 },
+		{ "q": 0, "r": 2 },
+		{ "q": 0, "r": 3 },
+		{ "q": 3, "r": 3 }
+	  ],
+	  "building_capacity": 2,
+	  "town_capacity": 0,
+	  "buildings": [
+		{
+		  "building_type": "market",
+		  "tile_key": "2,2",
+		  "q": 2,
+		  "r": 2,
+		  "level": 1
+		}
+	  ],
+	  "towns": [],
+	  "status": "normal"
+	},
+	{
+	  "province_id": "province_clan_01",
+	  "name": "氏族边境区",
+	  "city_key": "clan_city",
+	  "owner": "clan",
+	  "tiles": [
+		{ "q": 5, "r": 4 },
+		{ "q": 5, "r": 5 },
+		{ "q": 5, "r": 6 },
+		{ "q": 6, "r": 4 },
+		{ "q": 6, "r": 6 },
+		{ "q": 7, "r": 5 },
+		{ "q": 7, "r": 6 },
+		{ "q": 5, "r": 3 },
+		{ "q": 6, "r": 3 },
+		{ "q": 4, "r": 6 },
+		{ "q": 5, "r": 7 },
+		{ "q": 4, "r": 7 },
+		{ "q": 7, "r": 4 },
+		{ "q": 7, "r": 3 },
+		{ "q": 6, "r": 7 },
+		{ "q": 8, "r": 5 },
+		{ "q": 8, "r": 4 },
+		{ "q": 8, "r": 6 },
+		{ "q": 7, "r": 7 },
+		{ "q": 6, "r": 2 },
+		{ "q": 8, "r": 2 },
+		{ "q": 9, "r": 5 },
+		{ "q": 9, "r": 6 },
+		{ "q": 6, "r": 5 }
+	  ],
+	  "building_capacity": 2,
+	  "town_capacity": 0,
+	  "buildings": [
+		{
+		  "building_type": "market",
+		  "tile_key": "5,5",
+		  "q": 5,
+		  "r": 5,
+		  "level": 1
+		}
+	  ],
+	  "towns": [],
+	  "status": "normal"
+	}
+  ]
+}

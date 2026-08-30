@@ -1,0 +1,35 @@
+Use case: stylized-concept
+Asset type: static main-menu background for a Godot medieval-fantasy turn-based strategy game.
+
+Input images / style references:
+- Image 1: res://assets/units/provincial_cavalry/master/provincial_cavalry_idle_00_master.png — broad reference for the project's hand-painted medieval unit rendering.
+- Image 2: res://assets/buildings/provincial_township/master/provincial_township_idle_00_master.png — broad reference for the project's hand-painted medieval settlement rendering.
+Use both only as style/material references; do not copy their exact characters, buildings, or compositions.
+
+Primary request:
+Create a finished, full-bleed horizontal main-menu background illustration for a mature kingdom on the eve of war, designed for a 17:10 game window and a centered menu overlay.
+
+Scene and composition:
+High-angle isometric / slightly elevated three-quarter strategic view over a peaceful but tense medieval frontier kingdom at dawn. On the left and upper-left, show a moderate stone-walled town with a gatehouse, square and round defensive towers, blue-and-white kingdom banners, stone civic buildings, and readable medieval houses. On the right and upper-right, show a border village, wooden watchtower, small wooden fort, farms, deep green forest, low hills, and distant gray mountains. Along the lower area, show a winding river, stone bridge, dirt roads, and natural connections between town and village. Only a few tiny environmental war hints may appear near roads: small banners, tents, or distant soldier silhouettes; no prominent characters.
+
+Keep the central 40–60% visually open and calm: muted grassy clearing, road junction, low shrubs, and gentle terrain with stable mid-value contrast. Do not place a large building, person, flag, or bright highlight in the center. Keep all main subjects inside the frame with safe margins for KEEP_ASPECT_COVERED cropping at 1024x600 and wider displays. Do not create a board, grid, hex map, or UI panel.
+
+Style and rendering:
+Hand-painted game environment concept art matching the references: readable silhouettes, simplified but rich materials, polished medieval fantasy strategy-game look, restrained semi-realistic proportions, tasteful stylization, not photorealistic and not childish. Use visible brush texture and crisp enough shapes to remain readable after downscaling.
+
+Lighting, mood, and palette:
+Soft warm morning light from upper-left, thin distant haze, quiet dignified pre-war tension, calm atmosphere with a sense of impending strategy. Use muted grass greens, deep forest green, earth and terracotta browns, stone gray, low-saturation blue, and small accents of ivory and aged gold. Keep overall saturation low-to-medium, with slightly darker detailed edges and a brighter, calmer center.
+
+Hard constraints / negative prompt:
+No readable text, lettering, logo, watermark, signature, UI, buttons, title, or text-like symbols. No modern architecture, guns, tanks, cars, modern warfare equipment, sci-fi machinery, neon, floating cities, giant dragons, giant magic portals, hero close-ups, large armies, oversized central castle, overly complex central architecture, obvious hexagonal grid, board-game layout, photo realism, children's cartoon style, oversaturated glow, explosions, heavy magical effects, black border, white border, transparent edge, alpha, stretched perspective, or cropped-off main subjects.
+
+Final output:
+- PNG, 2048x1200 pixels, landscape, exact 17:10 aspect ratio.
+- Fully opaque RGB/RGBA image; if RGBA is produced, every pixel must have alpha 255.
+- No direct non-proportional stretching. Keep the original composition safe for Godot TextureRect stretch_mode=KEEP_ASPECT_COVERED.
+
+Generation tool:
+OpenAI built-in ImageGen (default built-in image generation mode), one generation selected after visual inspection. The selected source was copied into the project; the original generated output remains in the Codex generated-images directory.
+
+Post-processing:
+No painting or compositing was used. Only file placement and image metadata/alpha validation are allowed for this asset; do not add text, borders, or UI during post-processing.

@@ -1,0 +1,339 @@
+{
+	"ai_profiles": {
+
+	},
+	"ai_turn_order": {
+		"ally": [
+			"jaye_dense_forest_army",
+			"herman_border_army"
+		],
+		"enemy": [
+			"clan_river_guard_2",
+			"clan_river_guard_1",
+			"clan_elite_field_army",
+			"clan_southeast_garrison",
+			"clan_southwest_garrison",
+			"clan_cavalry_reinforcement"
+		]
+	},
+	"defeat": {
+		"type": "deadline_incomplete_objectives",
+		"deadline_round": 30,
+		"required_targets": 3
+	},
+	"deferred_units": {
+		"clan_cavalry_reinforcement": [
+			{
+				"controller": "enemy_ai",
+				"q": 22,
+				"r": 28,
+				"unit_id": "badger_cavalry",
+				"general_id": "clan_cavalry_chief_01"
+			},
+			{
+				"controller": "enemy_ai",
+				"q": 23,
+				"r": 28,
+				"unit_id": "clan_ranger"
+			},
+			{
+				"controller": "enemy_ai",
+				"q": 24,
+				"r": 28,
+				"unit_id": "clan_ranger"
+			},
+			{
+				"controller": "enemy_ai",
+				"q": 23,
+				"r": 29,
+				"unit_id": "clan_raider"
+			},
+			{
+				"controller": "enemy_ai",
+				"q": 24,
+				"r": 29,
+				"unit_id": "badger_cavalry"
+			},
+			{
+				"controller": "enemy_ai",
+				"difficulty_id": "hard",
+				"q": 25,
+				"r": 29,
+				"unit_id": "clan_raider"
+			}
+		]
+	},
+	"events": [
+		{
+			"dialogue": "赫曼已经牵制住东面的精锐。东南守军正在北上支援，正是绕袭要塞的时机。",
+			"event_id": "stage3_request_southeast_reinforcement",
+			"focus_target": "city_4_southeast_fortress",
+			"group_id": "herman_border_army",
+			"group_state_changes": {
+				"clan_elite_field_army": "ACTIVE_FIELD_DEFENSE",
+				"clan_southeast_garrison": "REINFORCE_GROUP_3"
+			},
+			"objective_state": "feint",
+			"once": true,
+			"speaker_general_id": "narr_jaye",
+			"trigger_type": "group_enters_zone",
+			"zone_id": "feint_zone"
+		},
+		{
+			"dialogue": "东南援军已离开主城。梅尔斯，绕开他们，直取东南要塞。",
+			"event_id": "stage3_herman_bypass",
+			"focus_target": "herman_border_army",
+			"group_id": "clan_southeast_garrison",
+			"group_state_changes": {
+				"herman_border_army": "BYPASS_AND_SEIZE_CITY_4"
+			},
+			"objective_state": "bypass",
+			"once": true,
+			"speaker_general_id": "narr_jaye",
+			"trigger_type": "group_enters_zone",
+			"zone_id": "north_reinforcement_zone"
+		},
+		{
+			"dialogue": "东南主城失守。氏族精锐的援救节奏已经被打乱，先稳住要塞，再夺下西南与北河据点。",
+			"event_id": "stage3_city4_fallen",
+			"focus_target": "city_4_southeast_fortress",
+			"group_state_changes": {
+				"clan_elite_field_army": "DEMORALIZED_HOLD",
+				"clan_southeast_garrison": "DEMORALIZED_HOLD"
+			},
+			"objective_state": "consolidate",
+			"once": true,
+			"speaker_general_id": "narr_jaye",
+			"trigger_type": "structure_captured",
+			"trigger_value": "city_4_southeast_fortress"
+		},
+		{
+			"dialogue": "北河守军正在求援。骑兵从南面赶来了——别让他们重新把战线连起来。",
+			"event_id": "stage3_cavalry_reinforcement",
+			"focus_target": "clan_cavalry_reinforcement",
+			"hard_percent": 0.5,
+			"initial_count": 6,
+			"monitor_group": "clan_river_guard_1",
+			"objective_state": "cavalry",
+			"once": true,
+			"spawn_group": "clan_cavalry_reinforcement",
+			"speaker_general_id": "narr_jaye",
+			"story_percent": 0.35,
+			"trigger_type": "group_alive_threshold"
+		}
+	],
+	"group_ai_states": {
+		"clan_cavalry_reinforcement": "INACTIVE",
+		"clan_elite_field_army": "HOLD_AND_COUNTER_HERMAN",
+		"clan_river_guard_1": "HOLD_CITY_1",
+		"clan_river_guard_2": "BLOCK_PLAYER_CROSSING",
+		"clan_southeast_garrison": "HOLD_CITY_4",
+		"clan_southwest_garrison": "HOLD_CITY_6",
+		"herman_border_army": "FEINT_GROUP_3",
+		"jaye_dense_forest_army": "ADVANCE_SOUTH"
+	},
+	"group_initial_counts": {
+		"clan_river_guard_1": 6
+	},
+	"initial_focus_target": "player_dense_forest_main",
+	"intro": [
+		{
+			"dialogue": "高桥已经切断了他们北面的援路，但塞慕外围的守军仍然不少。你的主力从这里推进，先突破河对岸的防线。",
+			"focus_target": "player_dense_forest_city",
+			"speaker_general_id": "narr_jaye"
+		},
+		{
+			"dialogue": "我会率诸侯军沿中路南下。北河据点的守军大多是之前退下来的残部，不能再给他们整顿的时间。",
+			"focus_target": "jaye_dense_forest_army",
+			"speaker_general_id": "narr_jaye"
+		},
+		{
+			"dialogue": "东面的那支氏族军装备最好。我会先让他们以为我们准备从这里强攻。",
+			"focus_target": "herman_border_army",
+			"speaker_general_id": "herman_meyers"
+		},
+		{
+			"dialogue": "一旦他们向东南驻军求援，梅尔斯就会绕开增援，直接夺取他们的后方据点。",
+			"focus_target": "clan_elite_field_army",
+			"speaker_general_id": "narr_jaye"
+		},
+		{
+			"dialogue": "西南的守军不会轻易离开自己的城。那里不用急，先让能动的敌军自己离开有利位置。",
+			"focus_target": "city_6_southwest_outpost",
+			"speaker_general_id": "narr_jaye"
+		},
+		{
+			"dialogue": "十五回合。夺下多少，就看我们能把他们分得多开。",
+			"focus_target": "player_dense_forest_main",
+			"speaker_general_id": "narr_jaye"
+		}
+	],
+	"map_path": "res://data/maps/chapter1/chapter1_dense_forest_battle.json",
+	"movement_zones": {
+		"cavalry_spawn_zone": [
+			{
+				"q": 22,
+				"r": 28
+			},
+			{
+				"q": 23,
+				"r": 28
+			},
+			{
+				"q": 24,
+				"r": 28
+			}
+		],
+		"feint_zone": [
+			{
+				"q": 26,
+				"r": 13
+			},
+			{
+				"q": 27,
+				"r": 12
+			},
+			{
+				"q": 28,
+				"r": 13
+			},
+			{
+				"q": 29,
+				"r": 13
+			},
+			{
+				"q": 30,
+				"r": 13
+			}
+		],
+		"north_reinforcement_zone": [
+			{
+				"q": 31,
+				"r": 20
+			},
+			{
+				"q": 30,
+				"r": 19
+			},
+			{
+				"q": 30,
+				"r": 18
+			},
+			{
+				"q": 31,
+				"r": 19
+			}
+		]
+	},
+	"objectives": {
+		"bypass": "趁东南守军北上，夺取其主城",
+		"cavalry": "阻止氏族骑兵增援北河据点",
+		"consolidate": "巩固已占领据点，继续夺取西南与北河据点",
+		"feint": "牵制氏族精锐，诱使东南守军北上",
+		"initial": "突破沿河防线",
+		"primary": "第一章·第三关：密林之战\n30回合内控制全部三处战略据点"
+	},
+	"phase_config": {
+		"interleaved": true,
+		"phase_order": [
+			"PLAYER",
+			"clan_river_guard_2",
+			"jaye_dense_forest_army",
+			"clan_river_guard_1",
+			"herman_border_army",
+			"clan_elite_field_army",
+			"clan_southeast_garrison",
+			"clan_southwest_garrison",
+			"clan_cavalry_reinforcement",
+			"NEXT ROUND"
+		]
+	},
+	"rules": {
+		"river_edges_only": true,
+		"river_tiles_used": 0,
+		"shared_faction_fog": true
+	},
+	"scenario_id": "chapter1_dense_forest_battle",
+	"unit_groups": {
+		"clan_cavalry_reinforcement": {
+			"active_round": 1,
+			"ai_commander_id": "clan_cavalry_reinforcement",
+			"controller": "enemy_ai",
+			"hard_active_round": 1,
+			"story_active_round": 1
+		},
+		"clan_elite_field_army": {
+			"active_round": 1,
+			"ai_commander_id": "clan_elite_field_army",
+			"controller": "enemy_ai",
+			"hard_active_round": 1,
+			"story_active_round": 1
+		},
+		"clan_river_guard_1": {
+			"active_round": 1,
+			"ai_commander_id": "clan_river_guard_1",
+			"controller": "enemy_ai",
+			"hard_active_round": 1,
+			"story_active_round": 1
+		},
+		"clan_river_guard_2": {
+			"active_round": 1,
+			"ai_commander_id": "clan_river_guard_2",
+			"controller": "enemy_ai",
+			"hard_active_round": 1,
+			"story_active_round": 1
+		},
+		"clan_southeast_garrison": {
+			"active_round": 1,
+			"ai_commander_id": "clan_southeast_garrison",
+			"controller": "enemy_ai",
+			"hard_active_round": 1,
+			"story_active_round": 1
+		},
+		"clan_southwest_garrison": {
+			"active_round": 1,
+			"ai_commander_id": "clan_southwest_garrison",
+			"controller": "enemy_ai",
+			"hard_active_round": 1,
+			"story_active_round": 1
+		},
+		"herman_border_army": {
+			"active_round": 1,
+			"ai_commander_id": "herman_border_army",
+			"controller": "ally_ai",
+			"hard_active_round": 1,
+			"story_active_round": 1
+		},
+		"jaye_dense_forest_army": {
+			"active_round": 1,
+			"ai_commander_id": "jaye_dense_forest_army",
+			"controller": "ally_ai",
+			"hard_active_round": 1,
+			"story_active_round": 1
+		},
+		"player_dense_forest_main": {
+			"active_round": 1,
+			"ai_commander_id": "player_dense_forest_main",
+			"controller": "player",
+			"hard_active_round": 1,
+			"story_active_round": 1
+		}
+	},
+	"victory": {
+		"deadline_round": 30,
+		"star_mode": "TIME_THRESHOLD",
+		"star_thresholds": [
+			{"stars": 3, "max_turn": 15},
+			{"stars": 2, "max_turn": 20},
+			{"stars": 1, "max_turn": 30}
+		],
+		"target_city_ids": [
+			"city_1_north_river",
+			"city_4_southeast_fortress",
+			"city_6_southwest_outpost"
+		],
+		"type": "three_objectives_deadline",
+		"completion": "all_targets_immediate",
+		"failure_reason": "第30回合结束时未控制全部三处战略据点"
+	}
+}

@@ -1,0 +1,7 @@
+{
+  "effects": {
+    "narr_jaye": {"morale_floor": -2},
+    "temimar": {"morale_aura": "periodic_adjacent_plus_one", "morale_aura_period": 5},
+    "donald_iv": {"morale_floor": 0}
+  }
+}

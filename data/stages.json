@@ -1,0 +1,47 @@
+{
+  "stages": {
+    "tutorial_test": {
+      "title": "测试关卡",
+      "featured_general_id": "narr_jaye"
+    },
+    "chapter1_greenwater_outpost": {
+      "chapter_id": "chapter1",
+      "chapter_order": 1,
+      "title": "绿水河前哨",
+      "featured_general_id": "narr_jaye",
+      "description": "我军驻守的绿水河前哨遭到敌军试探进犯。敌军兵力不多，却妄图撕开防线，而我方增援已悄然抵达。配合守军迅速歼灭来犯之敌，并沿赛瑞河东岸向南推进，稳固后续行军通道。",
+      "battle_map_path": "res://data/maps/chapter1/chapter1_greenwater_outpost.json",
+      "scenario_path": "res://data/scenarios/chapter1_greenwater_outpost.json",
+      "position": {
+        "x": 0.447,
+        "y": 0.162
+      }
+    },
+    "chapter1_xuanhe_high_bridge": {
+      "chapter_id": "chapter1",
+      "chapter_order": 2,
+      "title": "悬河高桥",
+      "featured_general_id": "narr_jaye",
+      "description": "将官，斥候刚刚送来消息：查戈联盟的北方氏族正在西岸集结，准备经悬河高桥渡过赛瑞河，增援塞慕氏族。汛期将至，河水很快会封死其他通路；我们若能赶在援军主力抵达前夺下高桥，就能借河势把他们挡在西岸。南方氏族尚未完成协同，这是我们的机会。你先率骑兵截住正在撤退的残军，我会率主力随后压上。夺桥之后，守住东侧桥头，暂时切断塞慕人的增援线。",
+      "battle_map_path": "res://data/maps/chapter1/chapter1_xuanhe_high_bridge.json",
+      "scenario_path": "res://data/scenarios/chapter1_xuanhe_high_bridge.json",
+      "position": {
+        "x": 0.445,
+        "y": 0.337
+      }
+    },
+    "chapter1_dense_forest_battle": {
+      "chapter_id": "chapter1",
+      "chapter_order": 3,
+      "title": "密林之战",
+      "featured_general_id": "narr_jaye",
+      "description": "将官，高桥已经在我们手里，氏族北方的增援道路暂时被切断。斥候确认，塞慕外围的敌军总数仍略多于我们，却被密林与河网分散在数个据点。梅尔斯已经从南线靠拢，我也会率诸侯部队配合你推进。不要急着与他们的精锐正面决战——夺取沿河据点，诱使各部彼此驰援，再利用水网和林地将他们逐个分开。十五回合内稳住这片区域，我们就能打开通往塞慕古城的道路。",
+      "battle_map_path": "res://data/maps/chapter1/chapter1_dense_forest_battle.json",
+      "scenario_path": "res://data/scenarios/chapter1_dense_forest_battle.json",
+      "position": {
+        "x": 0.560,
+        "y": 0.390
+      }
+    }
+  }
+}

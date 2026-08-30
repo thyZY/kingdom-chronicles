@@ -1,0 +1,481 @@
+{
+  "plain": {
+    "name": "\u5e73\u539f",
+    "texture_path": "res://assets/terrains/plain/plain_01_runtime.png",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 0,
+    "color": "#8FCE67",
+    "move_cost": 1,
+    "cavalry_move_cost": 1,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    },
+    "attack_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    }
+  },
+  "sand": {
+    "name": "\u5e73\u6c99",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 0,
+    "texture_path": "res://assets/terrains/sand/sand_01_master.png",
+    "color": "#D8C077",
+    "move_cost": 2,
+    "cavalry_move_cost": 2,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.0,
+      "cavalry": -0.05,
+      "ranged": 0.0
+    },
+    "attack_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    }
+  },
+  "dune": {
+    "name": "\u6c99\u4e18",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 0,
+    "texture_path": "res://assets/terrains/dune/dune_01_master.png",
+    "color": "#CDB66A",
+    "move_cost": 2,
+    "cavalry_move_cost": 3,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.2,
+      "cavalry": 0.15,
+      "ranged": 0.2
+    },
+    "attack_bonus": {
+      "infantry": 0.1,
+      "cavalry": 0.05,
+      "ranged": 0.1
+    }
+  },
+  "oasis": {
+    "name": "\u7eff\u6d32",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 0,
+    "texture_path": "res://assets/terrains/oasis/oasis_01_master.png",
+    "color": "#58B974",
+    "move_cost": 1,
+    "cavalry_move_cost": 1,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.1,
+      "cavalry": 0.05,
+      "ranged": 0.1
+    },
+    "attack_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    }
+  },
+  "forest": {
+    "name": "\u68ee\u6797",
+    "texture_path": "res://assets/terrains/forest_plain/forest_plain_01_runtime.png",
+    "vision_radius_modifier": -1,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": -1,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 1,
+    "color": "#3F8F4A",
+    "move_cost": 2,
+    "cavalry_move_cost": 3,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.15,
+      "cavalry": 0.1,
+      "ranged": 0.15
+    },
+    "attack_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    }
+  },
+  "rainforest": {
+    "name": "\u96e8\u6797",
+    "texture_path": "res://assets/terrains/rainforest_plain/rainforest_plain_01_runtime.png",
+    "vision_radius_modifier": -1,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": -1,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 1,
+    "color": "#176B4D",
+    "move_cost": 3,
+    "cavalry_move_cost": 4,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.2,
+      "cavalry": 0.1,
+      "ranged": 0.2
+    },
+    "attack_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    }
+  },
+  "hill": {
+    "name": "\u4e18\u9675",
+    "texture_path": "res://assets/terrains/hill/hill_01_runtime.png",
+    "vision_radius_modifier": 1,
+    "vision_elevation_modifier": 1,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 1,
+    "vision_los_vegetation_height": 0,
+    "color": "#B7A15B",
+    "move_cost": 2,
+    "cavalry_move_cost": 3,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.2,
+      "cavalry": 0.15,
+      "ranged": 0.2
+    },
+    "attack_bonus": {
+      "infantry": 0.1,
+      "cavalry": 0.05,
+      "ranged": 0.1
+    }
+  },
+  "forest_hill": {
+    "name": "\u4e18\u9675\u68ee\u6797",
+    "texture_path": "res://assets/terrains/forest_hill/forest_hill_01_runtime.png",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 1,
+    "vision_vegetation_modifier": -1,
+    "vision_los_ground_height": 1,
+    "vision_los_vegetation_height": 1,
+    "color": "#5C8B4A",
+    "move_cost": 3,
+    "cavalry_move_cost": 4,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.25,
+      "cavalry": 0.15,
+      "ranged": 0.25
+    },
+    "attack_bonus": {
+      "infantry": 0.05,
+      "cavalry": -0.05,
+      "ranged": 0.1
+    }
+  },
+  "rainforest_hill": {
+    "name": "\u4e18\u9675\u96e8\u6797",
+    "texture_path": "res://assets/terrains/rainforest_hill/rainforest_hill_01_runtime.png",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 1,
+    "vision_vegetation_modifier": -1,
+    "vision_los_ground_height": 1,
+    "vision_los_vegetation_height": 1,
+    "color": "#246B45",
+    "move_cost": 4,
+    "cavalry_move_cost": 5,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.3,
+      "cavalry": 0.15,
+      "ranged": 0.3
+    },
+    "attack_bonus": {
+      "infantry": 0.05,
+      "cavalry": -0.1,
+      "ranged": 0.1
+    }
+  },
+  "mountain": {
+    "name": "\u666e\u901a\u5c71\u5730",
+    "texture_path": "res://assets/terrains/mountain/mountain_01_runtime.png",
+    "vision_radius_modifier": 1,
+    "vision_elevation_modifier": 1,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 2,
+    "vision_los_vegetation_height": 0,
+    "color": "#8C8C8C",
+    "move_cost": 3,
+    "cavalry_move_cost": 4,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.35,
+      "cavalry": 0.2,
+      "ranged": 0.35
+    },
+    "attack_bonus": {
+      "infantry": 0.1,
+      "cavalry": 0.0,
+      "ranged": 0.1
+    }
+  },
+  "high_mountain": {
+    "name": "\u9ad8\u8038\u5c71\u5730",
+    "texture_path": "res://assets/terrains/high_mountain/high_mountain_01_runtime.png",
+    "vision_radius_modifier": 1,
+    "vision_elevation_modifier": 1,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 3,
+    "vision_los_vegetation_height": 0,
+    "color": "#5F6268",
+    "move_cost": 9999,
+    "cavalry_move_cost": 9999,
+    "passable": false,
+    "land_passable": false,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.45,
+      "cavalry": 0.25,
+      "ranged": 0.45
+    },
+    "attack_bonus": {
+      "infantry": 0.05,
+      "cavalry": 0.0,
+      "ranged": 0.05
+    }
+  },
+  "city": {
+    "name": "\u57ce\u5e02",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 0,
+    "color": "#C96D50",
+    "move_cost": 1,
+    "cavalry_move_cost": 1,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    },
+    "attack_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    }
+  },
+  "water": {
+    "name": "\u6c34\u57df",
+    "texture_path": "res://assets/terrains/water/water_01_runtime.png",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 0,
+    "category": "water",
+    "water_kind": "legacy_water",
+    "color": "#4A90D9",
+    "move_cost": 1,
+    "cavalry_move_cost": 1,
+    "passable": true,
+    "land_passable": false,
+    "navy_passable": true,
+    "defense_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    },
+    "attack_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    }
+  },
+  "lake": {
+    "name": "\u6e56\u6cca",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 0,
+    "texture_path": "res://assets/terrains/lake/lake_01_master.png",
+    "category": "water",
+    "water_kind": "lake",
+    "color": "#5BA3E6",
+    "move_cost": 1,
+    "cavalry_move_cost": 1,
+    "passable": true,
+    "land_passable": false,
+    "navy_passable": true,
+    "defense_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    },
+    "attack_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    }
+  },
+  "ocean_shallow": {
+    "name": "\u6d45\u6d77",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 0,
+    "texture_path": "res://assets/terrains/ocean_shallow/ocean_shallow_01_master.png",
+    "category": "water",
+    "water_kind": "ocean_shallow",
+    "color": "#3F88C5",
+    "move_cost": 1,
+    "cavalry_move_cost": 1,
+    "passable": true,
+    "land_passable": false,
+    "navy_passable": true,
+    "defense_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    },
+    "attack_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    }
+  },
+  "ocean_deep": {
+    "name": "\u6df1\u6d77",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 0,
+    "texture_path": "res://assets/terrains/ocean_deep/ocean_deep_01_master.png",
+    "category": "water",
+    "water_kind": "ocean_deep",
+    "color": "#1E4F8A",
+    "move_cost": 1,
+    "cavalry_move_cost": 1,
+    "passable": true,
+    "land_passable": false,
+    "navy_passable": true,
+    "defense_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    },
+    "attack_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    }
+  },
+  "road_plain": {
+    "name": "\u5e73\u5730\u9053\u8def",
+    "vision_radius_modifier": 0,
+    "vision_elevation_modifier": 0,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 0,
+    "vision_los_vegetation_height": 0,
+    "color": "#D7B46A",
+    "move_cost": 1,
+    "cavalry_move_cost": 1,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    },
+    "attack_bonus": {
+      "infantry": 0.0,
+      "cavalry": 0.0,
+      "ranged": 0.0
+    }
+  },
+  "road_hill": {
+    "name": "\u4e18\u9675\u9053\u8def",
+    "vision_radius_modifier": 1,
+    "vision_elevation_modifier": 1,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 1,
+    "vision_los_vegetation_height": 0,
+    "color": "#C6A85C",
+    "move_cost": 1,
+    "cavalry_move_cost": 1,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.15,
+      "cavalry": 0.1,
+      "ranged": 0.15
+    },
+    "attack_bonus": {
+      "infantry": 0.05,
+      "cavalry": 0.0,
+      "ranged": 0.05
+    }
+  },
+  "road_mountain": {
+    "name": "\u5c71\u5730\u9053\u8def",
+    "vision_radius_modifier": 1,
+    "vision_elevation_modifier": 1,
+    "vision_vegetation_modifier": 0,
+    "vision_los_ground_height": 2,
+    "vision_los_vegetation_height": 0,
+    "color": "#9A8F78",
+    "move_cost": 1,
+    "cavalry_move_cost": 2,
+    "passable": true,
+    "land_passable": true,
+    "navy_passable": false,
+    "defense_bonus": {
+      "infantry": 0.25,
+      "cavalry": 0.15,
+      "ranged": 0.25
+    },
+    "attack_bonus": {
+      "infantry": 0.05,
+      "cavalry": 0.0,
+      "ranged": 0.05
+    }
+  }
+}

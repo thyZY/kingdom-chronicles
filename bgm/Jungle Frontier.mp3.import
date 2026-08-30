@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://iqvxnbor1y33"
+path="res://.godot/imported/Jungle Frontier.mp3-f32991600c05af845c6ce75747c37ba0.mp3str"
+
+[deps]
+
+source_file="res://bgm/Jungle Frontier.mp3"
+dest_files=["res://.godot/imported/Jungle Frontier.mp3-f32991600c05af845c6ce75747c37ba0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

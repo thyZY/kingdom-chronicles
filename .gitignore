@@ -1,0 +1,24 @@
+# Godot generated/cache files
+.godot/
+.import/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Export/build output
+build/
+dist/
+exports/
+*.exe
+*.pck
+*.zip
+*.7z

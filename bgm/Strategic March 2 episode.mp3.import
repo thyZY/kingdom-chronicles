@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://7cdirnaimqvp"
+path="res://.godot/imported/Strategic March 2 episode.mp3-7107ec233cf5d1b60fe7e16fcea36d6d.mp3str"
+
+[deps]
+
+source_file="res://bgm/Strategic March 2 episode.mp3"
+dest_files=["res://.godot/imported/Strategic March 2 episode.mp3-7107ec233cf5d1b60fe7e16fcea36d6d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

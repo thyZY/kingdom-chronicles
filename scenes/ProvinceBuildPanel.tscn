@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dcojy00000000"]
+
+[ext_resource type="Script" path="res://scripts/ProvinceBuildPanel.gd" id="1"]
+
+[node name="ProvinceBuildPanel" type="Control"]
+size = Vector2(380, 500)
+script = ExtResource("1")

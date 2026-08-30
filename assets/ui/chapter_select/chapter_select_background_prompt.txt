@@ -1,0 +1,28 @@
+Use case: stylized-concept
+Asset type: chapter-selection screen background for a Godot medieval-fantasy turn-based strategy game.
+
+Input image / reference:
+- res://assets/art_reference/map.jpeg — official world-map reference. Preserve its broad continent and ocean distribution, parchment-map atmosphere, historic cartographic ink language, and strategic-world feeling, but do not copy labels or dense text.
+
+Primary request:
+Create a clean finished horizontal chapter-selection background based on the existing official world map. Make it feel like an aged hand-painted sheep-parchment world map for a medieval fantasy strategy game, simplified for a readable UI.
+
+Scene and composition:
+Retain the main central continent and surrounding islands, recognizable coastlines, mountain chains, forests, rivers, and subdued territorial washes. Keep the map's historic ink-and-wash feeling and low-saturation strategic-game palette. Make the central area where chapter cards sit quieter and evenly toned, with fewer labels and fewer high-contrast symbols. Leave a clear calm strip near the top for a screen title and a darker clear strip near the bottom for a return button. Use a slight outer-edge vignette only, never a border.
+
+Style and mood:
+Hand-painted medieval fantasy campaign map, sheep parchment texture, sepia ink linework, softly colored landforms and seas, restrained cartographic detail, quiet, solemn, exploratory, and strategic. Warm parchment, dark sepia ink, muted blue-green seas, subdued ochre and forest washes.
+
+Hard constraints / negative prompt:
+No readable text, place names, labels, legends, numbers, logos, watermarks, signatures, title, buttons, UI overlays, map-editor UI, chapter cards, character portraits, hex grid, black border, white border, transparent edge, modern interface, photoreal satellite imagery, vector diagram, sci-fi geography, neon colors, or decorative frame.
+
+Final output:
+- PNG, 2048x1200 pixels, exact 17:10 landscape.
+- Fully opaque RGB/RGBA; if RGBA is produced, every pixel must have alpha 255.
+- No non-proportional stretching; safe for Godot KEEP_ASPECT_COVERED at 1024x600.
+
+Generation tool:
+OpenAI built-in ImageGen, one selected generation after visual inspection.
+
+Post-processing:
+Only high-quality proportional crop/resize and PNG conversion were applied to reach 2048x1200. No painting, compositing, text, or UI was added during post-processing.

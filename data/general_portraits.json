@@ -1,0 +1,20 @@
+{
+  "portraits": {
+    "player_commander": {"portrait": "res://assets/generals/portraits/commander_portrait.png", "portrait_crop_mode": "cover"},
+    "narr_jaye": {"portrait": "res://assets/generals/portraits/narr_jaye_portrait.png", "portrait_crop_mode": "cover"},
+    "donald_iv": {"portrait": "res://assets/generals/portraits/donald_iv_portrait.png", "portrait_crop_mode": "cover"},
+    "temimar": {"portrait": "res://assets/generals/portraits/temimar_portrait.png", "portrait_crop_mode": "cover"},
+    "herman_meyers": {"portrait": "res://assets/generals/portraits/herman_mels_portrait.png", "portrait_crop_mode": "cover"},
+    "seskale": {"portrait_phase_normal": "res://assets/generals/portraits/seskale_phase1_portrait.png", "portrait_phase_sun_guard": "res://assets/generals/portraits/seskale_phase2_portrait.png", "portrait_crop_mode": "cover"},
+    "clan_melee_chief_01": {"portrait": "res://assets/generals/portraits/clan/clan_commander_melee_01_portrait.png", "portrait_crop_mode": "cover"},
+    "clan_melee_chief_02": {"portrait": "res://assets/generals/portraits/clan/clan_commander_melee_01_portrait.png", "portrait_crop_mode": "cover"},
+    "clan_melee_chief_03": {"portrait": "res://assets/generals/portraits/clan/clan_commander_melee_01_portrait.png", "portrait_crop_mode": "cover"},
+    "clan_melee_chief_04": {"portrait": "res://assets/generals/portraits/clan/clan_commander_melee_01_portrait.png", "portrait_crop_mode": "cover"},
+    "clan_melee_chief_05": {"portrait": "res://assets/generals/portraits/clan/clan_commander_melee_01_portrait.png", "portrait_crop_mode": "cover"},
+    "clan_ranged_chief_01": {"portrait": "res://assets/generals/portraits/clan/clan_commander_ranged_01_portrait.png", "portrait_crop_mode": "cover"},
+    "clan_ranged_chief_02": {"portrait": "res://assets/generals/portraits/clan/clan_commander_ranged_01_portrait.png", "portrait_crop_mode": "cover"},
+    "clan_ranged_chief_03": {"portrait": "res://assets/generals/portraits/clan/clan_commander_ranged_01_portrait.png", "portrait_crop_mode": "cover"},
+    "clan_cavalry_chief_01": {"portrait": "res://assets/generals/portraits/clan/clan_commander_cavalry_01_portrait.png", "portrait_crop_mode": "cover"},
+    "clan_naval_chief_01": {"portrait": "res://assets/generals/portraits/clan/clan_commander_naval_01_portrait.png", "portrait_crop_mode": "cover"}
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "bosses": {
+    "seskale": {
+      "normal": {
+        "display_name": "大祭司·塞斯卡列",
+        "commander": 150,
+        "specialty_value": 126,
+        "extra_max_hp_percent": 1.8,
+        "portrait_normal": "",
+        "skills": [
+          {"name": "神之使徒", "description": "生命值 +180%；生命值低于 50% 时进入两回合降临。"},
+          {"name": "护盾", "description": "受到攻击时有 5% 概率完全免伤。"},
+          {"name": "纵火狂", "description": "自身免疫火焰伤害；周期火焰生成 DEFERRED: V2B。"},
+          {"name": "步兵大师 6级", "description": "指挥步兵时伤害 +30%。DEFERRED：当前无通用将领条件伤害入口。"},
+          {"name": "攻击战术 6级", "description": "25% 概率额外伤害。DEFERRED：当前无通用将领概率倍伤配置。"}
+        ],
+        "incoming_damage_cancel_chance": 0.05
+      },
+      "sun_guard": {
+        "display_name": "日耀神卫·焚天者",
+        "commander": 180,
+        "specialty_value": 192,
+        "extra_max_hp_percent": 1.8,
+        "portrait_transformed": "",
+        "damage_modifier": 0.50,
+        "damage_taken_modifier": 0.20,
+        "skills": [
+          {"name": "神之使徒（新）", "description": "生命值 +180%，攻击力 +20%。"},
+          {"name": "骄傲", "description": "攻击力 +30%，所受伤害 +20%。"},
+          {"name": "傀儡术", "description": "DEFERRED: V2B，需要召唤生命周期与伤害分担。"},
+          {"name": "神罚", "description": "DEFERRED: V2B，需要目标选择与固定伤害技能。"},
+          {"name": "步兵大师 10级", "description": "指挥步兵时伤害 +50%。DEFERRED：当前无通用将领条件伤害入口。"},
+          {"name": "攻击战术 9级", "description": "40% 概率额外伤害。DEFERRED：当前无通用将领概率倍伤配置。"}
+        ]
+      }
+    }
+  }
+}

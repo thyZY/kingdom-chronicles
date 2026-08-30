@@ -1,0 +1,416 @@
+{
+  "scenario_id": "chapter1_xuanhe_high_bridge",
+  "objective_layout_version": 2,
+  "map_path": "res://data/maps/chapter1/chapter1_xuanhe_high_bridge.json",
+  "initial_focus_target": "player_cavalry",
+  "rules": {
+    "main_river_terrain": [
+      "lake"
+    ],
+    "main_river_land_unit_passable": false
+  },
+  "special_tiles": {
+    "bridges": [
+      {
+        "bridge_id": "xuanhe_high_bridge",
+        "cells": [
+          {"q": 16, "r": 8}, {"q": 17, "r": 8}, {"q": 18, "r": 8},
+          {"q": 19, "r": 8}, {"q": 20, "r": 8}, {"q": 21, "r": 8}, {"q": 22, "r": 8},
+          {"q": 16, "r": 9}, {"q": 17, "r": 9}, {"q": 18, "r": 9},
+          {"q": 19, "r": 9}, {"q": 20, "r": 9}, {"q": 21, "r": 9}, {"q": 22, "r": 9}
+        ],
+        "control_zone": "bridge_core"
+      }
+    ],
+    "control_zones": {
+      "bridge_core": [
+        {
+          "q": 18,
+          "r": 8
+        },
+        {
+          "q": 19,
+          "r": 8
+        },
+        {
+          "q": 18,
+          "r": 9
+        },
+        {
+          "q": 19,
+          "r": 9
+        }
+      ],
+      "west_bridgehead": [
+        {
+          "q": 15,
+          "r": 8
+        },
+        {
+          "q": 15,
+          "r": 9
+        }
+      ],
+      "east_bridge_defense_cells": [
+        {
+          "q": 20,
+          "r": 8
+        },
+        {
+          "q": 21,
+          "r": 8
+        },
+        {
+          "q": 20,
+          "r": 9
+        },
+        {
+          "q": 21,
+          "r": 9
+        }
+      ],
+      "bridge_garrison_zone": [
+        {
+          "q": 15,
+          "r": 8
+        },
+        {
+          "q": 16,
+          "r": 8
+        },
+        {
+          "q": 17,
+          "r": 8
+        },
+        {
+          "q": 15,
+          "r": 9
+        },
+        {
+          "q": 16,
+          "r": 9
+        },
+        {
+          "q": 17,
+          "r": 9
+        },
+        {
+          "q": 18,
+          "r": 9
+        }
+      ],
+      "reveal_zones": {
+        "western_reveal": [
+          {"q":7,"r":6},{"q":8,"r":6},{"q":9,"r":6},{"q":10,"r":6},{"q":11,"r":6},{"q":12,"r":6},{"q":13,"r":6},{"q":14,"r":6},{"q":15,"r":6},
+          {"q":7,"r":7},{"q":8,"r":7},{"q":9,"r":7},{"q":10,"r":7},{"q":11,"r":7},{"q":12,"r":7},{"q":13,"r":7},{"q":14,"r":7},{"q":15,"r":7},
+          {"q":7,"r":8},{"q":8,"r":8},{"q":9,"r":8},{"q":10,"r":8},{"q":11,"r":8},{"q":12,"r":8},{"q":13,"r":8},{"q":14,"r":8},{"q":15,"r":8},
+          {"q":7,"r":9},{"q":8,"r":9},{"q":9,"r":9},{"q":10,"r":9},{"q":11,"r":9},{"q":12,"r":9},{"q":13,"r":9},{"q":14,"r":9},{"q":15,"r":9},
+          {"q":7,"r":10},{"q":8,"r":10},{"q":9,"r":10},{"q":10,"r":10},{"q":11,"r":10},{"q":12,"r":10},{"q":13,"r":10},{"q":14,"r":10},{"q":15,"r":10}
+        ]
+      }
+    }
+  },
+  "control_zone_rules": {
+    "east_bridge_defense_cells": {
+      "require_full_cell_control": true
+    }
+  },
+  "movement_zones": {
+    "southern_intercept_zone": [
+      {"q": 28, "r": 13},
+      {"q": 29, "r": 13},
+      {"q": 30, "r": 13}
+    ],
+    "east_bridge_fire_support_zone": [
+      {"q": 23, "r": 10},
+      {"q": 24, "r": 10},
+      {"q": 24, "r": 11}
+    ]
+  },
+  "phase_config": {
+    "initial": "pursuit",
+    "pursuit": "pursuit",
+    "bridge_assault": "bridge_assault",
+    "bridge_secured": "bridge_secured",
+    "main_defense": "main_defense"
+  },
+  "bridge_controller": "clan",
+  "bridge_secured": false,
+  "special_tile_effects": {
+    "east_bridge_defense": {
+      "control_zone": "east_bridge_defense_cells",
+      "ranged_damage_taken_multiplier": 0.65,
+      "tooltip": "桥头防御阵地\n远程伤害减免：35%"
+    }
+  },
+  "unit_groups": {
+    "player_cavalry": {
+      "controller": "player",
+      "active_round": 1
+    },
+    "jaye_bridge_army": {
+      "controller": "ally_ai",
+      "ai_commander_id": "jaye_bridge_army",
+      "story_active_round": 1,
+      "hard_active_round": 1
+    },
+    "jaye_player_detachment": {
+      "controller": "player",
+      "active_round": 1
+    },
+    "herman_border_army": {
+      "controller": "ally_ai",
+      "ai_commander_id": "herman_border_army",
+      "story_active_round": 1,
+      "hard_active_round": 1
+    },
+    "clan_retreating_force": {
+      "controller": "enemy_ai",
+      "ai_commander_id": "clan_retreating_force",
+      "story_active_round": 1,
+      "hard_active_round": 1
+    },
+    "clan_bridge_garrison": {
+      "controller": "enemy_ai",
+      "ai_commander_id": "clan_bridge_garrison",
+      "story_active_round": 1,
+      "hard_active_round": 1
+    },
+    "clan_southern_reinforcement": {
+      "controller": "enemy_ai",
+      "ai_commander_id": "clan_southern_reinforcement",
+      "story_active_round": 4,
+      "hard_active_round": 3,
+      "activation_lock": "round_start"
+    },
+    "clan_western_main_army": {
+      "controller": "enemy_ai",
+      "ai_commander_id": "clan_western_main_army",
+      "story_active_round": 6,
+      "hard_active_round": 5,
+      "activation_lock": "round_start"
+    }
+  },
+  "ai_turn_order": {
+    "ally": [
+      "jaye_bridge_army",
+      "herman_border_army"
+    ],
+    "enemy": [
+      "clan_retreating_force",
+      "clan_western_main_army",
+      "clan_bridge_garrison",
+      "clan_southern_reinforcement"
+    ]
+  },
+  "ai_profiles": {
+    "jaye_bridge_army": {
+      "states": ["PURSUE_REMNANTS", "ASSAULT_BRIDGE", "HOLD_EAST_BRIDGEHEAD", "DEFEND_AGAINST_WESTERN_MAIN_FORCE"]
+    },
+    "herman_border_army": {
+      "states": ["HOLD_INITIAL_AREA", "INTERCEPT_SOUTHERN_FORCE", "SUPPORT_CAPTURE_HIGH_BRIDGE_TOWN", "BRIDGE_FIRE_SUPPORT"]
+    },
+    "clan_retreating_force": {"states": ["RETREAT_TO_BRIDGE", "MERGE_INTO_BRIDGE_GARRISON"]},
+    "clan_bridge_garrison": {"defense_anchor_type": "zone", "states": ["HOLD_BRIDGE_CONTROL_ZONE"]},
+    "clan_southern_reinforcement": {"states": ["HOLD_HIGH_BRIDGE_TOWN", "ADVANCE_TO_BRIDGE_EAST_APPROACH"]},
+    "clan_western_main_army": {"profile": "RANGED_PRESSURE+LIMITED_BRIDGE_ASSAULT", "bridge_assault_cap": 5, "states": ["RANGED_PRESSURE", "LIMITED_BRIDGE_ASSAULT"]}
+  },
+  "deferred_units": {
+    "clan_western_main_army": [
+      {
+        "unit_id": "clan_archer",
+        "q": 8,
+        "r": 7,
+        "general_id": "clan_ranged_chief_02"
+      },
+      {
+        "unit_id": "clan_archer",
+        "q": 9,
+        "r": 7
+      },
+      {
+        "unit_id": "clan_archer",
+        "q": 10,
+        "r": 7
+      },
+      {
+        "unit_id": "clan_archer",
+        "q": 12,
+        "r": 7
+      },
+      {
+        "unit_id": "javelin_hunter",
+        "q": 13,
+        "r": 7
+      },
+      {
+        "unit_id": "javelin_hunter",
+        "q": 14,
+        "r": 7
+      },
+      {
+      "unit_id": "clan_warrior",
+      "q": 8,
+      "r": 8
+      },
+      {
+      "unit_id": "clan_warrior",
+      "q": 9,
+      "r": 8
+      },
+      {
+        "unit_id": "clan_warrior",
+        "q": 10,
+        "r": 8
+      },
+      {
+        "unit_id": "clan_warrior",
+        "q": 12,
+        "r": 8
+      },
+      {
+        "unit_id": "clan_warrior",
+        "q": 13,
+        "r": 8
+      },
+      {
+        "unit_id": "clan_raider",
+        "q": 14,
+        "r": 8
+      },
+      {
+        "unit_id": "clan_warrior",
+        "q": 8,
+        "r": 10
+      },
+      {
+        "unit_id": "clan_raider",
+        "q": 9,
+        "r": 10
+      },
+      {
+        "unit_id": "enemy_catapult",
+        "q": 10,
+        "r": 10
+      },
+      {
+        "unit_id": "clan_warrior",
+        "q": 12,
+        "r": 10
+      },
+      {
+        "unit_id": "clan_archer",
+        "q": 13,
+        "r": 10,
+        "difficulty_id": "hard"
+      },
+      {
+        "unit_id": "javelin_hunter",
+        "q": 14,
+        "r": 10,
+        "difficulty_id": "hard"
+      },
+      {
+        "unit_id": "clan_archer",
+        "q": 15,
+        "r": 10,
+        "difficulty_id": "hard"
+      }
+    ]
+  },
+  "intro": [
+    {
+      "focus_target": "player_cavalry",
+      "speaker_general_id": "narr_jaye",
+      "dialogue": "前面的氏族残军正在向悬河高桥撤退。你的骑兵速度最快，抢到他们前面，尽量别让他们回到桥头。"
+    },
+    {
+      "focus_target": "clan_retreating_force",
+      "speaker_general_id": "narr_jaye",
+      "dialogue": "这些败军一旦与守桥部队会合，我们夺桥就会多费不少时间。能截下多少，就截下多少。"
+    },
+    {
+      "focus_target": "xuanhe_high_bridge",
+      "speaker_general_id": "narr_jaye",
+      "dialogue": "悬河高桥是这一带跨越赛瑞河最可靠的通道。西岸援军赶来以前，我们必须先把桥拿下来。"
+    },
+    {
+      "focus_target": "jaye_bridge_army",
+      "speaker_general_id": "narr_jaye",
+      "dialogue": "主力会随后压上。你负责追击，我来解决桥头正面的守军。"
+    },
+    {
+      "focus_target": "herman_border_army",
+      "speaker_general_id": "herman_meyers",
+      "dialogue": "南面的氏族还没有完全动起来。我会盯住他们，你们先拿高桥。"
+    }
+  ],
+  "objectives": {
+    "long_term": [
+      {"id": "remnant_city", "text": "剧情参考：河东小城控制（不计入最终星级）"},
+      {"id": "high_bridge_town", "text": "剧情参考：高桥镇控制（不计入最终星级）"},
+      {"id": "bridge_core", "text": "最终目标：东桥头四个战略目标格，于 Turn 10 结束时按控制数结算"}
+    ],
+    "initial": "当前任务：截击正在撤退的氏族残军",
+    "bridge_assault": "当前任务：击溃守桥部队，夺取悬河高桥",
+    "bridge_secured": "当前任务：巩固桥头，准备迎击西岸主力",
+    "southern_reinforcement": "当前任务：阻止南方氏族增援形成夹击",
+    "main_defense": "当前任务：守住高桥与赛瑞河东岸至 Turn 10"
+  },
+  "victory": {
+    "type": "four_objectives_deadline",
+    "deadline_round": 10,
+    "objective_zone": "east_bridge_defense_cells",
+    "reason": "第10回合结束时至少控制一个东桥头战略目标",
+    "deadline_failure_reason": "第10回合结束时未控制任何东桥头战略目标"
+  },
+  "defeat": {
+    "type": "enemy_breakthrough",
+    "zone": "east_bridge_defense_cells",
+    "reason": "悬河高桥防线已经被突破"
+  },
+  "events": [
+    {
+      "event_id": "battle_start_intro",
+      "trigger_type": "battle_start",
+      "once": true
+    },
+    {
+      "event_id": "southern_force_activates",
+      "trigger_type": "round_start",
+      "story_trigger_value": 4,
+      "hard_trigger_value": 3,
+      "once": true,
+      "focus_target": "high_bridge_town",
+      "speaker_general_id": "herman_meyers",
+      "objective_state": "southern_reinforcement",
+      "dialogue": "南面的氏族提前行动了。他们想从这里切向高桥——我会拦住他们。"
+    },
+    {
+      "event_id": "western_main_reveal",
+      "trigger_type": "round_start",
+      "story_trigger_value": 6,
+      "hard_trigger_value": 5,
+      "once": true,
+      "focus_target": "western_staging_town",
+      "reveal_zone": "western_reveal",
+      "speaker_general_id": "narr_jaye",
+      "objective_state": "main_defense",
+      "city_owner_change": {
+        "city_id": "western_staging_town",
+        "owner": "clan"
+      },
+      "spawn_group": "clan_western_main_army",
+      "dialogue": "西岸主力到了。不要越桥与他们野战——守住桥头，让他们的兵力优势挤在这条狭路上。"
+    },
+    {
+      "event_id": "retreat_stage_complete",
+      "trigger_type": "group_inactive_or_eliminated",
+      "trigger_value": "clan_retreating_force",
+      "once": true,
+      "objective_state": "bridge_assault",
+      "speaker_general_id": "narr_jaye",
+      "dialogue": "残军已经无法再改变桥头的兵力平衡。现在，集中力量夺桥。"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cu2jlwpxeo2u5"]
+
+[ext_resource type="Script" uid="uid://bjoduyp2nv6hc" path="res://scripts/DebugStageLauncher.gd" id="1_debug_launcher"]
+
+[node name="DebugStageLauncher" type="Node" unique_id=1757842904]
+script = ExtResource("1_debug_launcher")

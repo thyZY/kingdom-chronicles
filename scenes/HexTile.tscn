@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c37h6oa7nghy8"]
+
+[ext_resource type="Script" path="res://scripts/HexTile.gd" id="1_hextile"]
+
+[node name="HexTile" type="Area2D"]
+input_pickable = false
+script = ExtResource("1_hextile")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]

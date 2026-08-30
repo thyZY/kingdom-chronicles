@@ -1,0 +1,63 @@
+{
+  "scenario_id": "chapter1_greenwater_outpost",
+  "map_path": "res://data/maps/chapter1/chapter1_greenwater_outpost.json",
+  "special_tiles": {
+    "fords": [
+      {"ford_id": "greenwater_ford_a", "north_shore": {"q": 4, "r": 11}, "south_shore": {"q": 4, "r": 14}, "water_path": [{"q": 4, "r": 12}, {"q": 4, "r": 13}]},
+      {"ford_id": "greenwater_ford_b", "north_shore": {"q": 9, "r": 12}, "south_shore": {"q": 9, "r": 15}, "water_path": [{"q": 9, "r": 13}, {"q": 9, "r": 14}]},
+      {"ford_id": "greenwater_ford_c", "north_shore": {"q": 17, "r": 11}, "south_shore": {"q": 17, "r": 14}, "water_path": [{"q": 17, "r": 12}, {"q": 17, "r": 13}]},
+      {"ford_id": "greenwater_ford_d", "north_shore": {"q": 24, "r": 11}, "south_shore": {"q": 24, "r": 14}, "water_path": [{"q": 24, "r": 12}, {"q": 24, "r": 13}]},
+      {"ford_id": "greenwater_ford_e", "north_shore": {"q": 31, "r": 10}, "south_shore": {"q": 31, "r": 13}, "water_path": [{"q": 31, "r": 11}, {"q": 31, "r": 12}]}
+    ]
+  },
+  "unit_groups": {
+    "player_reinforcement": {"controller": "player", "active_round": 1},
+    "outpost_garrison": {"controller": "ally_ai", "ai_commander_id": "greenwater_garrison", "active_round": 1},
+    "enemy_bridgehead_upper": {"controller": "enemy_ai", "story_active_round": 1, "hard_active_round": 1},
+    "enemy_bridgehead_center": {"controller": "enemy_ai", "story_active_round": 1, "hard_active_round": 1},
+    "enemy_bridgehead_upper_hard": {"controller": "enemy_ai", "story_active_round": 99, "hard_active_round": 1},
+    "enemy_bridgehead_center_hard": {"controller": "enemy_ai", "story_active_round": 99, "hard_active_round": 1},
+    "enemy_upper_reserve_01": {"controller": "enemy_ai", "story_active_round": 3, "hard_active_round": 1},
+    "enemy_upper_reserve_02": {"controller": "enemy_ai", "story_active_round": 4, "hard_active_round": 2},
+    "enemy_mid_reserve_01": {"controller": "enemy_ai", "story_active_round": 5, "hard_active_round": 2},
+    "enemy_mid_reserve_02": {"controller": "enemy_ai", "story_active_round": 6, "hard_active_round": 3},
+    "enemy_mid_reserve_03": {"controller": "enemy_ai", "story_active_round": 7, "hard_active_round": 4},
+    "jaye_north_group": {"controller": "ally_ai", "ai_commander_id": "jaye_army", "story_active_round": 2, "hard_active_round": 3},
+    "jaye_assault_group": {"controller": "ally_ai", "ai_commander_id": "jaye_army", "story_active_round": 2, "hard_active_round": 3},
+    "jaye_defensive_garrison": {"controller": "ally_ai", "ai_commander_id": "jaye_defensive_garrison", "active_round": 1},
+    "enemy_outpost6_garrison": {"controller": "enemy_ai", "story_active_round": 1, "hard_active_round": 1},
+    "enemy_outpost6_hard": {"controller": "enemy_ai", "story_active_round": 99, "hard_active_round": 1}
+  },
+  "ally_ai": {
+    "route_city_ids": ["clan_outpost_east", "clan_outpost_center", "clan_outpost_west"],
+    "ford_id": "greenwater_ford_e"
+  },
+  "stage1_victory": {
+    "deadline_round": 12,
+    "fortress_city_id": "greenwater_outpost",
+    "objective_city_ids": ["greenwater_outpost", "jaye_rally_point", "clan_outpost_east"],
+    "hud_title": "※守住绿水河要塞"
+  },
+  "intro": [
+    {"focus_target": "player_reinforcement", "dialogue": "你率直属增援从上游赶赴前哨。氏族先头部队已经渡河，不要让他们在北岸站稳脚跟。"},
+    {"focus_target": "greenwater_outpost", "dialogue": "绿水河前哨是这一线的支点。守军正受到两支先头部队夹击，先替他们解除眼前的威胁。"},
+    {"focus_target": "enemy_bridgehead_center", "dialogue": "这些只是已经过河的先头军。南岸还有更多氏族部队正在等待渡河，别让他们把桥头堡连成一片。"},
+    {"focus_target": "greenwater_ford_c", "dialogue": "注意河岸这些高亮位置——这里是渡口。部队可以从渡口更快完成涉渡；普通河段也能强渡，但会耗费更多时间。"},
+    {"focus_target": "jaye_north_group", "dialogue": "下游守备薄弱。我会率诸侯军从这里渡河，先夺下他们的东侧据点，再沿南岸向西推进。北岸就交给你了。"}
+  ],
+  "objectives": {
+    "primary": "主要目标：守住绿水河前哨",
+    "initial": "当前任务：歼灭已渡河北岸的氏族先头部队",
+    "bridgeheads_cleared": "当前任务：阻止氏族继续渡河",
+    "east_outpost_captured": "当前任务：稳固北岸防线，配合诸侯军反攻"
+  },
+  "events": [
+    {"event_id": "battle_start_intro", "trigger_type": "battle_start", "once": true},
+    {"event_id": "jaye_crossing", "trigger_type": "round_start", "trigger_value": 2, "once": true, "focus_target": "greenwater_ford_e", "speaker_general_id": "narr_jaye", "cinematic_action": {"general_id": "narr_jaye", "path": [{"q": 30, "r": 7}]}, "dialogue": "下游渡口已经打开。我的部队开始过河，你继续稳住北岸。"},
+    {"event_id": "enemy_upper_crossing", "trigger_type": "round_start", "trigger_value": 3, "once": true, "focus_target": "greenwater_ford_a", "speaker_general_id": "narr_jaye", "dialogue": "上游有动静——他们开始渡河了。守住渡口，或者趁他们登岸时将其各个击破。"},
+    {"event_id": "bridgeheads_destroyed", "trigger_type": "group_eliminated", "trigger_value": ["enemy_bridgehead_upper", "enemy_bridgehead_center"], "once": true, "speaker_general_id": "narr_jaye", "dialogue": "很好，北岸的先头军已经被肃清。接下来盯住渡口，别让他们重新建立桥头堡。"},
+    {"event_id": "outpost_critical", "trigger_type": "structure_hp_threshold", "trigger_value": {"city_id": "greenwater_outpost", "percent": 0.4}, "once": true, "focus_target": "greenwater_outpost", "speaker_general_id": "narr_jaye", "dialogue": "前哨撑不了太久。先把贴近城防的敌军赶开，不能让这里失守。"},
+    {"event_id": "outpost6_captured", "trigger_type": "structure_captured", "trigger_value": "clan_outpost_east", "once": true, "focus_target": "clan_outpost_east", "speaker_general_id": "narr_jaye", "dialogue": "他们的后路已经开始动摇。留下一队人回援绿水河前哨，其余部队跟我继续向西压。"},
+    {"event_id": "jaye_breakthrough_reaction", "trigger_type": "structure_captured", "trigger_value": "clan_outpost_east", "once": true, "focus_target": "enemy_upper_reserve_01", "speaker_general_id": "clan_melee_chief_02", "dialogue": "南岸出事了。让后面的部队回头，不能让他们沿河把据点一个个拔掉。"}
+  ]
+}

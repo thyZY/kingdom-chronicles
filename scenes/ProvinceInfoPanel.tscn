@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dmmpe20000000"]
+
+[ext_resource type="Script" path="res://scripts/ProvinceInfoPanel.gd" id="1"]
+
+[node name="ProvinceInfoPanel" type="PanelContainer"]
+size = Vector2(320, 280)
+script = ExtResource("1")

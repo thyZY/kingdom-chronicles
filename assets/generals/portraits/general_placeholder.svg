@@ -1,0 +1,7 @@
+<svg width="600" height="800" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="800" fill="#172234"/>
+  <circle cx="300" cy="270" r="115" fill="#44536a"/>
+  <path d="M92 720c25-192 122-290 208-290s183 98 208 290" fill="#44536a"/>
+  <path d="M300 88l33 55 64 14-43 49 7 66-61-26-61 26 7-66-43-49 64-14z" fill="#b99a5b"/>
+  <text x="300" y="772" fill="#d6c38a" font-family="sans-serif" font-size="30" text-anchor="middle">GENERAL</text>
+</svg>

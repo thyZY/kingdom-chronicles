@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ProvinceBuildingActionPanel.gd" id="1"]
+
+[node name="ProvinceBuildingActionPanel" type="Control"]
+visible = false
+mouse_filter = 2
+size = Vector2(360.0, 200.0)
+script = ExtResource("1")

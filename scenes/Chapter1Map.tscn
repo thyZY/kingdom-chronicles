@@ -1,0 +1,427 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/Chapter1Map.gd" id="1_tutorial_map"]
+[ext_resource type="Texture2D" path="res://assets/ui/chapter1/chapter1_map_background.png" id="2_tutorial_map_background"]
+[ext_resource type="Texture2D" path="res://assets/ui/chapter1/stage_flag_clan_green.png" id="3_tutorial_stage_flag"]
+
+[sub_resource type="StyleBoxFlat" id="2"]
+bg_color = Color(0.12, 0.14, 0.16, 0.95)
+border_color = Color(0.62, 0.48, 0.27, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="3"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+border_color = Color(0.6, 0.6, 0.6, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="4"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="5"]
+bg_color = Color(0.15, 0.12, 0.09, 0.9)
+border_color = Color(0.78, 0.62, 0.35, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="8_portrait_frame"]
+bg_color = Color(0.08, 0.1, 0.13, 0.9)
+border_color = Color(0.62, 0.48, 0.27, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="9_separator"]
+bg_color = Color(0.62, 0.48, 0.27, 0.45)
+
+[sub_resource type="StyleBoxFlat" id="10_start_normal"]
+bg_color = Color(0.08, 0.18, 0.35, 0.98)
+border_color = Color(0.78, 0.62, 0.32, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="11_start_hover"]
+bg_color = Color(0.13, 0.28, 0.5, 1)
+border_color = Color(0.9, 0.75, 0.42, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="12_start_pressed"]
+bg_color = Color(0.05, 0.11, 0.23, 1)
+border_color = Color(0.65, 0.5, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="6"]
+bg_color = Color(0.28, 0.22, 0.14, 0.96)
+border_color = Color(0.95, 0.78, 0.46, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="7"]
+bg_color = Color(0.08, 0.06, 0.04, 0.96)
+border_color = Color(0.62, 0.46, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Chapter1Map" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tutorial_map")
+
+[node name="MapViewport" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+color = Color(0.28, 0.2, 0.11, 1)
+clip_contents = true
+mouse_filter = 1
+mouse_behavior_recursive = 0
+
+[node name="MapContent" type="Control" parent="MapViewport"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2000.0
+offset_bottom = 2000.0
+mouse_filter = 2
+mouse_behavior_recursive = 0
+
+[node name="MapDragSurface" type="ColorRect" parent="MapViewport"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+mouse_filter = 2
+z_index = 10
+
+[node name="MapBackground" type="TextureRect" parent="MapViewport/MapContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_tutorial_map_background")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="StageMarkerLayer" type="Control" parent="MapViewport/MapContent"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+z_index = 20
+mouse_behavior_recursive = 0
+
+[node name="GreenwaterOutpostStagePoint" type="Button" parent="MapViewport/MapContent/StageMarkerLayer"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 116.0
+offset_bottom = 174.0
+z_index = 1
+mouse_filter = 0
+theme_override_styles/normal = SubResource("4")
+theme_override_styles/hover = SubResource("4")
+theme_override_styles/pressed = SubResource("4")
+icon = ExtResource("3_tutorial_stage_flag")
+expand_icon = true
+icon_max_width = 94
+flat = true
+text = ""
+
+[node name="XuanheHighBridgeStagePoint" type="Button" parent="MapViewport/MapContent/StageMarkerLayer"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 116.0
+offset_bottom = 174.0
+z_index = 1
+mouse_filter = 0
+theme_override_styles/normal = SubResource("4")
+theme_override_styles/hover = SubResource("4")
+theme_override_styles/pressed = SubResource("4")
+icon = ExtResource("3_tutorial_stage_flag")
+expand_icon = true
+icon_max_width = 94
+flat = true
+text = ""
+
+[node name="DenseForestBattleStagePoint" type="Button" parent="MapViewport/MapContent/StageMarkerLayer"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 116.0
+offset_bottom = 174.0
+z_index = 1
+mouse_filter = 0
+theme_override_styles/normal = SubResource("4")
+theme_override_styles/hover = SubResource("4")
+theme_override_styles/pressed = SubResource("4")
+icon = ExtResource("3_tutorial_stage_flag")
+expand_icon = true
+icon_max_width = 94
+flat = true
+text = ""
+
+[node name="HUDLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+z_index = 30
+mouse_behavior_recursive = 0
+
+[node name="ExitButton" type="Button" parent="HUDLayer"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 880.0
+offset_top = 16.0
+offset_right = 984.0
+offset_bottom = 52.0
+z_index = 200
+mouse_filter = 0
+focus_mode = 0
+disabled = false
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.83, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("5")
+theme_override_styles/hover = SubResource("6")
+theme_override_styles/pressed = SubResource("7")
+text = "退出"
+
+[node name="ScreenMask" type="ColorRect" parent="HUDLayer"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4)
+mouse_filter = 0
+
+[node name="StageInfoPanel" type="PanelContainer" parent="HUDLayer"]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.08
+anchor_top = 1.0
+anchor_right = 0.92
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -320.0
+offset_right = 0.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+custom_minimum_size = Vector2(0, 296)
+theme_override_styles/panel = SubResource("2")
+
+[node name="InfoHBox" type="HBoxContainer" parent="HUDLayer/StageInfoPanel"]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="PortraitBox" type="VBoxContainer" parent="HUDLayer/StageInfoPanel/InfoHBox"]
+custom_minimum_size = Vector2(194, 0)
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="PortraitFrame" type="PanelContainer" parent="HUDLayer/StageInfoPanel/InfoHBox/PortraitBox"]
+custom_minimum_size = Vector2(184, 222)
+layout_mode = 2
+theme_override_styles/panel = SubResource("8_portrait_frame")
+
+[node name="Portrait" type="TextureRect" parent="HUDLayer/StageInfoPanel/InfoHBox/PortraitBox/PortraitFrame"]
+custom_minimum_size = Vector2(176, 214)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="GeneralName" type="Label" parent="HUDLayer/StageInfoPanel/InfoHBox/PortraitBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.74, 0.48, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+
+[node name="DescriptionBox" type="VBoxContainer" parent="HUDLayer/StageInfoPanel/InfoHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+alignment = 0
+
+[node name="ChapterIndex" type="Label" parent="HUDLayer/StageInfoPanel/InfoHBox/DescriptionBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.62, 0.4, 1)
+theme_override_font_sizes/font_size = 20
+text = "第一章 · 绿水河前哨"
+
+[node name="DescText" type="Label" parent="HUDLayer/StageInfoPanel/InfoHBox/DescriptionBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+autowrap_mode = 1
+
+[node name="VSeparator" type="VSeparator" parent="HUDLayer/StageInfoPanel/InfoHBox"]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("9_separator")
+
+[node name="RightBox" type="VBoxContainer" parent="HUDLayer/StageInfoPanel/InfoHBox"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RewardTitle" type="Label" parent="HUDLayer/StageInfoPanel/InfoHBox/RightBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.74, 0.48, 1)
+theme_override_font_sizes/font_size = 18
+text = "关卡奖励"
+
+[node name="RewardGold" type="Label" parent="HUDLayer/StageInfoPanel/InfoHBox/RightBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+text = "金币    +100"
+
+[node name="RewardIron" type="Label" parent="HUDLayer/StageInfoPanel/InfoHBox/RightBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "铁      +50"
+
+[node name="ProgressStatus" type="Label" parent="HUDLayer/StageInfoPanel/InfoHBox/RightBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.84, 0.84, 1)
+theme_override_font_sizes/font_size = 14
+text = "状态：已解锁"
+
+[node name="BestStars" type="Label" parent="HUDLayer/StageInfoPanel/InfoHBox/RightBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.42, 1)
+theme_override_font_sizes/font_size = 14
+text = "最佳星级"
+
+[node name="DifficultyLabel" type="Label" parent="HUDLayer/StageInfoPanel/InfoHBox/RightBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.68, 0.53, 1)
+theme_override_font_sizes/font_size = 14
+text = "难度"
+
+[node name="DifficultyButtons" type="HBoxContainer" parent="HUDLayer/StageInfoPanel/InfoHBox/RightBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StoryButton" type="Button" parent="HUDLayer/StageInfoPanel/InfoHBox/RightBox/DifficultyButtons"]
+custom_minimum_size = Vector2(92, 30)
+layout_mode = 2
+text = "剧情"
+
+[node name="HardButton" type="Button" parent="HUDLayer/StageInfoPanel/InfoHBox/RightBox/DifficultyButtons"]
+custom_minimum_size = Vector2(92, 30)
+layout_mode = 2
+text = "困难"
+
+[node name="StartButton" type="Button" parent="HUDLayer/StageInfoPanel/InfoHBox/RightBox"]
+custom_minimum_size = Vector2(160, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.83, 1)
+theme_override_colors/font_pressed_color = Color(0.8, 0.72, 0.55, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("10_start_normal")
+theme_override_styles/hover = SubResource("11_start_hover")
+theme_override_styles/pressed = SubResource("12_start_pressed")
+text = "开始"

@@ -1,0 +1,32 @@
+Use case: stylized-concept
+Asset type: landscape illustration for the Chapter 1 card in a medieval-fantasy turn-based strategy game.
+
+Input images / style references:
+- res://assets/terrains/rainforest_plain/rainforest_plain_01_master.png — project rainforest terrain texture.
+- res://assets/buildings/provincial_wooden_fort/master/provincial_wooden_fort_idle_00_master.png — project hand-painted wooden frontier fort.
+Use them only for style, materials, and silhouette language, not as exact copies.
+
+Primary request:
+Create a polished horizontal chapter-card illustration for the first chapter, set in a rainforest borderland where a small kingdom patrol advances through wet jungle terrain.
+
+Scene and subject:
+Dense tropical rainforest frontier with tall broadleaf trees, layered canopy, vines, wet leaves, muddy ground, shallow puddles, a narrow forest road, rough wooden bridge over a stream, and a small timber watch post / palisade outpost partly hidden among the trees. Show 3–5 kingdom border troops moving cautiously along the road or crossing the bridge, plus one distant lookout or sentry and a few muted blue-and-white kingdom cloth accents. Keep figures small and environmental, not hero portraits. Suggest humid border reconnaissance and a possible ambush without a large battle.
+
+Composition and style:
+3:2 landscape for a 768x512 card image. Keep the road, bridge, patrol, and outpost inside generous margins. Use clear foreground, midground, and background layers so the image remains readable when reduced. Hand-painted isometric / slightly elevated medieval fantasy strategy-game environment art with readable silhouettes and simplified but rich foliage, wet timber, mud, cloth, and leather textures. Moderately stylized, not photorealistic and not anime.
+
+Lighting and palette:
+Overcast humid daylight, soft green-filtered light, light mist between trees, tense but restrained pre-battle atmosphere; do not make it too dark. Deep rainforest green, muted olive, wet brown earth, dark timber, subdued blue cloth, and small warm lantern or leather highlights.
+
+Hard constraints / negative prompt:
+No readable text, labels, logo, watermark, signature, UI, button, title, frame, border, transparency, black edge, white edge, modern tropical warfare, rifles, guns, science-fiction ruins, giant monsters, oversized fortress, full battlefield, explosions, blood, dramatic magic effects, photorealism, anime, childish cartoon style, neon colors, or map grid.
+
+Final output:
+- PNG, 768x512 pixels, exact 3:2 landscape.
+- Fully opaque RGB/RGBA; if RGBA is produced, every pixel must have alpha 255.
+
+Generation tool:
+OpenAI built-in ImageGen, one selected generation after visual inspection.
+
+Post-processing:
+Only high-quality proportional crop/resize and PNG conversion were applied to reach 768x512. No painting, compositing, text, or UI was added during post-processing.

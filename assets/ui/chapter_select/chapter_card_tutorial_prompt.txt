@@ -1,0 +1,32 @@
+Use case: stylized-concept
+Asset type: landscape illustration for the Tutorial chapter card in a medieval-fantasy turn-based strategy game.
+
+Input images / style references:
+- res://assets/units/conscript_militia/master/conscript_militia_idle_00_master.png — hand-painted kingdom infantry rendering.
+- res://assets/buildings/provincial_bastion/master/provincial_bastion_idle_00_master.png — hand-painted stone bastion rendering.
+Use them only for rendering language and material quality, not as exact copies.
+
+Primary request:
+Create a polished horizontal chapter-card illustration for a tutorial chapter about a kingdom preparing for war.
+
+Scene and subject:
+A calm stone-walled kingdom training ground beside a modest frontier citadel. A small orderly line of 5–8 kingdom foot soldiers drills or gathers in the midground, wearing practical stylized medieval infantry gear and carrying simple shields and spears. Include a few blue-and-white kingdom banners, a gatehouse, stone walls, training yard, dirt road, low grassy plain, supply carts, and a few tents. Communicate instruction, gathering, discipline, and preparation before a campaign. Soldiers must remain environmental figures, not close-up portraits; the fortress and training area are the main anchors.
+
+Composition and style:
+3:2 landscape for a 768x512 card image. Keep the road, soldiers, and gatehouse inside generous margins. Use readable foreground, midground, and background layers. Hand-painted isometric / slightly elevated medieval fantasy strategy-game environment art with readable silhouettes and simplified but rich stone, cloth, leather, earth, and grass textures. Moderately stylized, not photorealistic and not anime.
+
+Lighting and palette:
+Soft warm morning light, clear air, dignified welcoming tutorial mood, gentle pre-war readiness. Muted grass green, warm stone gray, earth brown, low-saturation blue and ivory banners, small aged-gold accents.
+
+Hard constraints / negative prompt:
+No readable text, labels, logo, watermark, signature, UI, button, title, frame, border, transparency, black edge, white edge, modern soldiers, rifles, guns, science-fiction armor, oversized crowds, hero close-up, full battlefield, explosions, blood, magic effects, photorealism, anime, childish cartoon style, neon colors, or map grid.
+
+Final output:
+- PNG, 768x512 pixels, exact 3:2 landscape.
+- Fully opaque RGB/RGBA; if RGBA is produced, every pixel must have alpha 255.
+
+Generation tool:
+OpenAI built-in ImageGen, one selected generation after visual inspection.
+
+Post-processing:
+Only high-quality proportional crop/resize and PNG conversion were applied to reach 768x512. No painting, compositing, text, or UI was added during post-processing.

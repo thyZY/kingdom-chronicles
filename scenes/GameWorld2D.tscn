@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dcyc6bneyv40t" path="res://scripts/HexGrid.gd" id="1_hexgrid"]
+[ext_resource type="Script" uid="uid://dcg8esqdncxd0" path="res://scripts/MapCamera.gd" id="2_mapcamera"]
+
+[node name="GameWorld2D" type="Node2D"]
+
+[node name="HexGrid" type="Node2D" parent="."]
+script = ExtResource("1_hexgrid")
+
+
+[node name="MapCamera" type="Camera2D" parent="."]
+position = Vector2(512, 300)
+script = ExtResource("2_mapcamera")

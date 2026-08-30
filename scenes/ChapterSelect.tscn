@@ -1,0 +1,484 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/ChapterSelect.gd" id="1_chapter_select"]
+[ext_resource type="Texture2D" path="res://assets/ui/chapter_select/chapter_select_background_master.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/ui/chapter_select/chapter_card_tutorial_master.png" id="3_tutorial_card"]
+[ext_resource type="Texture2D" path="res://assets/ui/chapter_select/chapter_card_ch01_master.png" id="4_ch01_card"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxCardActive"]
+bg_color = Color(0.08, 0.09, 0.08, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.62, 0.53, 0.34, 0.96)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.02, 0.02, 0.015, 0.42)
+shadow_size = 10
+shadow_offset = Vector2(0, 5)
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxCardLocked"]
+bg_color = Color(0.08, 0.085, 0.075, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.33, 0.31, 0.25, 0.86)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.02, 0.02, 0.015, 0.3)
+shadow_size = 7
+shadow_offset = Vector2(0, 4)
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxButtonNormal"]
+bg_color = Color(0.1, 0.12, 0.1, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.52, 0.44, 0.29, 0.92)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxButtonHover"]
+bg_color = Color(0.18, 0.2, 0.15, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.64, 0.38, 0.98)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+content_margin_left = 15.0
+content_margin_top = 7.0
+content_margin_right = 15.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxButtonPressed"]
+bg_color = Color(0.07, 0.08, 0.07, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.37, 0.24, 0.98)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+content_margin_left = 17.0
+content_margin_top = 9.0
+content_margin_right = 17.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxButtonFocus"]
+bg_color = Color(0.14, 0.16, 0.12, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.78, 0.49, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[node name="ChapterSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_chapter_select")
+
+[node name="BackgroundFallback" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.16, 0.13, 0.09, 1)
+
+[node name="BackgroundTexture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.035, 0.025, 0.2)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_right = 220.0
+offset_top = 28.0
+offset_bottom = 82.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0.04, 0.035, 0.02, 0.78)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 36
+text = "战役章节"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 104.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+scroll_horizontal_enabled = true
+scroll_vertical_enabled = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer"]
+custom_minimum_size = Vector2(1550, 0)
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="TutorialCard" type="PanelContainer" parent="ScrollContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 318)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = SubResource("StyleBoxCardActive")
+
+[node name="VBox" type="VBoxContainer" parent="ScrollContainer/HBoxContainer/TutorialCard"]
+layout_mode = 2
+theme_override_constants/separation = 7
+mouse_filter = 2
+alignment = 1
+
+[node name="ChapterImage" type="TextureRect" parent="ScrollContainer/HBoxContainer/TutorialCard/VBox"]
+custom_minimum_size = Vector2(208, 190)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+mouse_filter = 2
+texture = ExtResource("3_tutorial_card")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="ScrollContainer/HBoxContainer/TutorialCard/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.02, 0.015, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 22
+text = "教程"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="ScrollContainer/HBoxContainer/TutorialCard/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.73, 0.63, 1)
+theme_override_font_sizes/font_size = 13
+text = "王国集结与训练"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapter1Card" type="PanelContainer" parent="ScrollContainer/HBoxContainer"]
+custom_minimum_size = Vector2(230, 318)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/panel = SubResource("StyleBoxCardActive")
+
+[node name="VBox" type="VBoxContainer" parent="ScrollContainer/HBoxContainer/Chapter1Card"]
+layout_mode = 2
+theme_override_constants/separation = 7
+mouse_filter = 2
+alignment = 1
+
+[node name="ChapterImage" type="TextureRect" parent="ScrollContainer/HBoxContainer/Chapter1Card/VBox"]
+custom_minimum_size = Vector2(208, 190)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+mouse_filter = 2
+texture = ExtResource("4_ch01_card")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Label" type="Label" parent="ScrollContainer/HBoxContainer/Chapter1Card/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.88, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0.02, 0.02, 0.015, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 22
+text = "帝国东南境"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="ScrollContainer/HBoxContainer/Chapter1Card/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.73, 0.63, 1)
+theme_override_font_sizes/font_size = 13
+text = "雨林战记"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapter1OpenButton" type="Button" parent="ScrollContainer/HBoxContainer/Chapter1Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+text = ""
+
+[node name="Chapter2Card" type="PanelContainer" parent="ScrollContainer/HBoxContainer"]
+custom_minimum_size = Vector2(230, 318)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxCardLocked")
+
+[node name="VBox" type="VBoxContainer" parent="ScrollContainer/HBoxContainer/Chapter2Card"]
+layout_mode = 2
+theme_override_constants/separation = 7
+mouse_filter = 2
+alignment = 1
+
+[node name="ChapterImage" type="ColorRect" parent="ScrollContainer/HBoxContainer/Chapter2Card/VBox"]
+custom_minimum_size = Vector2(208, 190)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.15, 0.16, 0.14, 0.88)
+
+[node name="Label" type="Label" parent="ScrollContainer/HBoxContainer/Chapter2Card/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.69, 0.6, 1)
+theme_override_font_sizes/font_size = 21
+text = "第二章"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapter3Card" type="PanelContainer" parent="ScrollContainer/HBoxContainer"]
+custom_minimum_size = Vector2(230, 318)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxCardLocked")
+
+[node name="VBox" type="VBoxContainer" parent="ScrollContainer/HBoxContainer/Chapter3Card"]
+layout_mode = 2
+theme_override_constants/separation = 7
+mouse_filter = 2
+alignment = 1
+
+[node name="ChapterImage" type="ColorRect" parent="ScrollContainer/HBoxContainer/Chapter3Card/VBox"]
+custom_minimum_size = Vector2(208, 190)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.15, 0.16, 0.14, 0.88)
+
+[node name="Label" type="Label" parent="ScrollContainer/HBoxContainer/Chapter3Card/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.69, 0.6, 1)
+theme_override_font_sizes/font_size = 21
+text = "第三章"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapter4Card" type="PanelContainer" parent="ScrollContainer/HBoxContainer"]
+custom_minimum_size = Vector2(230, 318)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxCardLocked")
+
+[node name="VBox" type="VBoxContainer" parent="ScrollContainer/HBoxContainer/Chapter4Card"]
+layout_mode = 2
+theme_override_constants/separation = 7
+mouse_filter = 2
+alignment = 1
+
+[node name="ChapterImage" type="ColorRect" parent="ScrollContainer/HBoxContainer/Chapter4Card/VBox"]
+custom_minimum_size = Vector2(208, 190)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.15, 0.16, 0.14, 0.88)
+
+[node name="Label" type="Label" parent="ScrollContainer/HBoxContainer/Chapter4Card/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.69, 0.6, 1)
+theme_override_font_sizes/font_size = 21
+text = "第四章"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapter5Card" type="PanelContainer" parent="ScrollContainer/HBoxContainer"]
+custom_minimum_size = Vector2(230, 318)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxCardLocked")
+
+[node name="VBox" type="VBoxContainer" parent="ScrollContainer/HBoxContainer/Chapter5Card"]
+layout_mode = 2
+theme_override_constants/separation = 7
+mouse_filter = 2
+alignment = 1
+
+[node name="ChapterImage" type="ColorRect" parent="ScrollContainer/HBoxContainer/Chapter5Card/VBox"]
+custom_minimum_size = Vector2(208, 190)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.15, 0.16, 0.14, 0.88)
+
+[node name="Label" type="Label" parent="ScrollContainer/HBoxContainer/Chapter5Card/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.69, 0.6, 1)
+theme_override_font_sizes/font_size = 21
+text = "第五章"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapter6Card" type="PanelContainer" parent="ScrollContainer/HBoxContainer"]
+custom_minimum_size = Vector2(230, 318)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxCardLocked")
+
+[node name="VBox" type="VBoxContainer" parent="ScrollContainer/HBoxContainer/Chapter6Card"]
+layout_mode = 2
+theme_override_constants/separation = 7
+mouse_filter = 2
+alignment = 1
+
+[node name="ChapterImage" type="ColorRect" parent="ScrollContainer/HBoxContainer/Chapter6Card/VBox"]
+custom_minimum_size = Vector2(208, 190)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.15, 0.16, 0.14, 0.88)
+
+[node name="Label" type="Label" parent="ScrollContainer/HBoxContainer/Chapter6Card/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.69, 0.6, 1)
+theme_override_font_sizes/font_size = 21
+text = "第六章"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_right = -24.0
+offset_top = -62.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.91, 0.87, 0.75, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.83, 1)
+theme_override_colors/font_pressed_color = Color(0.76, 0.72, 0.62, 1)
+theme_override_colors/font_focus_color = Color(1, 0.96, 0.83, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxButtonNormal")
+theme_override_styles/hover = SubResource("StyleBoxButtonHover")
+theme_override_styles/pressed = SubResource("StyleBoxButtonPressed")
+theme_override_styles/focus = SubResource("StyleBoxButtonFocus")
+text = "返回主界面"
+
+[connection signal="pressed" from="ScrollContainer/HBoxContainer/Chapter1Card/Chapter1OpenButton" to="." method="_on_chapter1_open_button_pressed"]
