@@ -3,6 +3,11 @@
 > 一款基于 **Godot 4** 与 **GDScript** 独立开发的原创六边格回合制策略游戏。  
 > An original hex-based turn-based strategy game built with **Godot 4** and **GDScript**.
 
+## 快速体验
+
+🎮 [下载 Windows Demo v0.1.0](https://github.com/thyZY/kingdom-chronicles/releases/download/v0.1.0-demo/Kingdom_Chronicles_Demo_v0.1.0_Windows.zip)
+
+📦 [查看 Release 页面](https://github.com/thyZY/kingdom-chronicles/releases/tag/v0.1.0-demo)
 ## 项目简介
 
 《王国战记》是一款以原创架空世界为背景的六边格回合制策略游戏。
