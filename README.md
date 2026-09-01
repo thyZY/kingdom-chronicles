@@ -1,58 +1,55 @@
-# 王国战记 / Kingdom Chronicles
+# Kingdom Chronicles / 王国战记
 
-> 一款基于 **Godot 4** 与 **GDScript** 独立开发的原创六边格回合制策略游戏。  
-> An original hex-based turn-based strategy game built with **Godot 4** and **GDScript**.
+**English** | [简体中文](README.zh-CN.md)
 
-## 快速体验
+> An original hex-based turn-based strategy game independently developed with **Godot 4** and **GDScript**.
 
-🎮 [下载 Windows Demo v0.1.0](https://github.com/thyZY/kingdom-chronicles/releases/download/v0.1.0-demo/Kingdom_Chronicles_Demo_v0.1.0_Windows.zip)
+## Quick Play
 
-📦 [查看 Release 页面](https://github.com/thyZY/kingdom-chronicles/releases/tag/v0.1.0-demo)
-## 项目简介
+🎮 [Download Windows Demo v0.1.0](https://github.com/thyZY/kingdom-chronicles/releases/download/v0.1.0-demo/Kingdom_Chronicles_Demo_v0.1.0_Windows.zip)
 
-《王国战记》是一款以原创架空世界为背景的六边格回合制策略游戏。
+📦 [View Release Page](https://github.com/thyZY/kingdom-chronicles/releases/tag/v0.1.0-demo)
 
-玩家需要在不同战役地图中调遣部队、配置将领、经营城市与行省，并围绕不同战略目标完成关卡。当前版本主要完成第一章战役以及核心策略系统，是一个可以实际游玩的 PC Demo。
+## Overview
 
-## 游戏截图
+**Kingdom Chronicles** is a hex-based turn-based strategy game set in an original fictional world.
 
-### 主界面
+Players command troops across campaign maps, assign generals, manage cities and provinces, and complete scenario-specific strategic objectives. The current version includes the core systems of the first campaign chapter and is available as a playable PC demo.
 
-![主界面](screenshots/01_main_menu.png)
+## Screenshots
 
-### 战役章节
+### Main Menu
+![Main Menu](screenshots/01_main_menu.png)
 
-![战役章节](screenshots/02_campaign.png)
+### Campaign Map
+![Campaign Map](screenshots/02_campaign.png)
 
-### 六边格战斗
+### Hex-based Battle
+![Battle](screenshots/03_battle.png)
 
-![战斗界面](screenshots/03_battle.png)
+### City System
+![City System](screenshots/04_city.png)
 
-### 城市系统
+### General System
+![General System](screenshots/05_general.png)
 
-![城市系统](screenshots/04_city.png)
+## Core Features
 
-### 将领系统
+- Hex-grid movement and combat
+- Multiple unit types, including infantry, cavalry, archers, and engineers
+- Fog of war and map exploration
+- Player, friendly AI, and enemy AI factions on the same battlefield
+- Combat preview, damage calculation, and counterattack handling
+- City construction and unit production
+- Province buildings and resource income
+- Gold, iron, horses, technology, and other resource systems
+- Housing and army-size constraints
+- General assignment, skills, and stat bonuses
+- Campaign chapters, scenario objectives, and star-based ratings
+- Local JSON save data and persistent campaign progress
+- Multi-scene BGM and volume control
 
-![将领系统](screenshots/05_general.png)
-
-## 核心系统
-
-- 六边格地图、单位移动与攻击
-- 步兵、骑兵、弓兵、工程师等不同兵种
-- 战争迷雾与地图探索
-- 玩家 / 友军 AI / 敌军 AI 多阵营战斗
-- 战斗预览、伤害与反击计算
-- 城市建设与部队生产
-- 行省建筑与资源收益
-- 金币、铁、马匹、科技等资源管理
-- 住房与军队规模限制
-- 将领编队、技能与能力加成
-- 战役章节、关卡目标与星级评价
-- JSON 本地存档与战役进度持久化
-- 多场景 BGM 与音量控制
-
-## 技术栈
+## Tech Stack
 
 - **Engine:** Godot 4
 - **Language:** GDScript
@@ -60,87 +57,82 @@
 - **Version Control:** Git / GitHub
 - **Target Platform:** Windows
 
-## 工程实践
+## Technical Highlights
 
-### 六边格战场
+### Hex-grid Battlefield
+Implemented unit selection, movement-range calculation, attack-target validation, and combat interaction on a hex grid, including special terrain rules for rivers and crossings.
 
-实现六边格地图上的单位选择、移动范围计算、攻击目标判断与战斗交互，并处理河流、渡口等特殊地形规则。
+### Fog of War
+Implemented three visibility states—unexplored, explored, and currently visible—and optimized rendering and refresh behavior for larger hex maps.
 
-### 战争迷雾
+### Multi-faction AI
+Supports the player, friendly AI, and enemy AI on the same battlefield, with independent units, cities, and action logic for different factions.
 
-实现未探索、已探索与当前可见三种地图状态，并针对较大规模六边格地图进行绘制与刷新性能优化。
+### GUI Input and Interaction
+Handles input competition between map dragging, unit selection, HUD elements, dialogs, and buttons, reducing click-through, accidental selection, and multi-layer modal conflicts.
 
-### 多阵营 AI
+### Interconnected Game Systems
+Connects combat, cities, provinces, resources, housing, unit production, generals, and scenario objectives into a shared campaign flow rather than treating them as isolated features.
 
-同一战场中支持玩家、友军 AI 与敌军 AI 共存，不同阵营拥有独立的单位、城市与行动逻辑。
+### Save System
+Uses Godot `user://` and JSON to store chapter unlocks, best star ratings, and game settings so local progress can persist between sessions.
 
-### GUI 输入与交互
-
-处理地图拖拽、单位点击、HUD、弹窗与按钮之间的输入竞争，避免 UI 点击穿透、误触以及多层 Modal 同时关闭等问题。
-
-### 游戏系统联动
-
-将战斗、城市、行省、资源、住房、部队生产、将领和关卡目标连接到同一套战役流程中，而不是作为彼此独立的功能模块。
-
-### 存档系统
-
-基于 Godot `user://` 与 JSON 保存章节解锁、历史最高星级和游戏设置，使 Demo 在重新启动后能够继续读取本地进度。
-
-## 项目结构
+## Project Structure
 
 ```text
 kingdom-chronicles/
-├─ addons/        # Godot 插件
-├─ assets/        # 游戏美术资源
-├─ bgm/           # 正式 BGM
-├─ data/          # 游戏配置与数据
-├─ scenes/        # Godot 场景
-├─ scripts/       # GDScript 核心逻辑
-├─ tools/         # 开发辅助工具
-├─ screenshots/   # GitHub 展示截图
+├─ addons/          # Godot plugins
+├─ assets/          # Game art assets
+├─ bgm/             # Game BGM
+├─ data/            # Game configuration and data
+├─ scenes/          # Godot scenes
+├─ scripts/         # Core GDScript logic
+├─ tools/           # Development utilities
+├─ screenshots/     # GitHub showcase images
 ├─ project.godot
-└─ README.md
+├─ README.md
+└─ README.zh-CN.md
 ```
 
-## 运行项目
+## Running the Project
 
-推荐使用 **Godot 4.6** 或兼容的 Godot 4.x 版本。
+Godot **4.6** or a compatible Godot 4.x version is recommended.
 
-1. 克隆本仓库。
-2. 使用 Godot 打开 `project.godot`。
-3. 运行项目。
+1. Clone this repository.
+2. Open `project.godot` with Godot.
+3. Run the project.
 
-后续将在 **GitHub Releases** 中提供 Windows Demo，无需安装 Godot 即可试玩。
+If you only want to play the game, use the Windows Demo link at the top of this page—Godot is not required.
 
-## AI 辅助开发说明
+## AI-assisted Development
 
-本项目在开发过程中使用生成式 AI 作为辅助工具，主要用于：
+Generative AI was used as an auxiliary development tool for:
 
-- GDScript 实现与代码审计
-- Bug 定位与测试方案设计
-- 部分角色、场景与 UI 美术素材生成
-- 部分背景音乐生成
-- 策划文档与需求整理
+- GDScript implementation and code review
+- Bug diagnosis and test-plan design
+- Generation of some character, scene, and UI art assets
+- Generation of some background music
+- Planning documents and requirement organization
 
-原创世界观、核心玩法、关卡设计、数值取舍、功能验收、素材筛选以及最终内容选择由开发者完成。
+The original world setting, core gameplay, scenario design, balancing decisions, feature acceptance, asset selection, and final content decisions were made by the developer.
 
-AI 产出的代码与素材均经过人工测试、筛选和修改后再集成到项目中。
+AI-generated code and assets were tested, reviewed, selected, and modified before being integrated into the project.
 
-## 项目状态
+## Project Status
 
-当前状态：**Playable Demo / 持续开发中**
+Current status: **Playable Demo / In Active Development**
 
-已完成第一章核心 Demo，后续计划继续扩展：
+The core demo for the first campaign chapter is complete. Planned future work includes:
 
-- 新的战役章节
-- 更多国家与势力
-- 更多将领与兵种
-- 更完整的城市经营系统
-- 长期战略玩法
+- New campaign chapters
+- More kingdoms and factions
+- More generals and unit types
+- A more complete city-management system
+- Deeper long-term strategy gameplay
 
-## 作者
+## Author
 
-**独立开发：thyZY**
+**Independent Developer: thyZY**
 
 ---
 
