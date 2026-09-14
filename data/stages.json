@@ -26,8 +26,8 @@
       "battle_map_path": "res://data/maps/chapter1/chapter1_xuanhe_high_bridge.json",
       "scenario_path": "res://data/scenarios/chapter1_xuanhe_high_bridge.json",
       "position": {
-        "x": 0.445,
-        "y": 0.337
+        "x": 0.326,
+        "y": 0.200
       }
     },
     "chapter1_dense_forest_battle": {

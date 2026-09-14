@@ -372,6 +372,8 @@ func show_scenario_result(victory: bool, reason: String, star_count: int = -1) -
 		dialogue_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var shown_stars := scenario_result_star_count if star_count < 0 else star_count
 	var progress_saved := _record_chapter_progress(victory, shown_stars)
+	if is_scenario("chapter1_greenwater_outpost"):
+		print("[STAGE1_VICTORY_AUDIT] turn=%d trigger=result_settlement victory_reason=%s objective_count=%d calculated_stars=%d saved_stars=%d call_path=show_scenario_result>_record_chapter_progress" % [hex_grid.turn_number if hex_grid != null else -1, reason, _objective_count_for_current_scenario(), shown_stars, shown_stars if progress_saved else -1])
 	# The temporary battle snapshot is disposable only after the permanent
 	# result has been accepted. DEBUG_STAGE deliberately keeps both saves
 	# untouched through HexGrid's context guard.
@@ -393,6 +395,14 @@ func show_scenario_result(victory: bool, reason: String, star_count: int = -1) -
 	scenario_result_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	scenario_result_panel.show()
 	print("SCENARIO_RESULT victory=%s reason=%s" % [str(victory), reason])
+
+
+func _objective_count_for_current_scenario() -> int:
+	if is_scenario("chapter1_greenwater_outpost"):
+		return _stage1_friendly_objective_count()
+	if is_scenario("chapter1_dense_forest_battle"):
+		return _get_stage3_controlled_target_count()
+	return 0
 
 
 func _record_chapter_progress(victory: bool, stars: int) -> bool:
@@ -433,8 +443,14 @@ func _return_to_chapter_map() -> void:
 	var return_path := String(battle_context.get("return_scene_path")) if battle_context != null else ""
 	if return_path.is_empty():
 		return
-	if battle_context != null and battle_context.has_method("clear"):
+	if battle_context != null and battle_context.has_method("is_campaign_session") and bool(battle_context.call("is_campaign_session")):
+		var previous_context := String(battle_context.get("launch_context"))
+		if battle_context.has_method("begin_campaign_navigation"):
+			battle_context.call("begin_campaign_navigation")
+		print("[CampaignReturn] context=NEW_CAMPAIGN return=%s previous_context=%s" % [return_path, previous_context])
+	elif battle_context != null and battle_context.has_method("clear"):
 		battle_context.call("clear")
+		print("[CampaignReturn] context=DEBUG_STAGE return=%s" % return_path)
 	get_tree().change_scene_to_file(return_path)
 
 
@@ -664,7 +680,7 @@ func _stage1_friendly_objective_count() -> int:
 	return count
 
 
-func _check_stage1_end(round_number: int) -> Dictionary:
+func _check_stage1_end(round_number: int, allow_round_settlement: bool = false) -> Dictionary:
 	if battle_result_locked or hex_grid == null:
 		return {"resolved": false}
 	var config: Dictionary = _stage1_victory_config()
@@ -677,9 +693,15 @@ func _check_stage1_end(round_number: int) -> Dictionary:
 	var deadline := int(config.get("deadline_round", 12))
 	if round_number != deadline:
 		return {"resolved": false}
+	if not allow_round_settlement:
+		# Player-end and intermediate combat checks happen before the ally and
+		# enemy phases. Stage 1 settles its deadline only after the full round.
+		print("[STAGE1_SETTLEMENT_DEFERRED] turn=%d phase=pre_full_round" % round_number)
+		return {"resolved": false}
 	var stars := _stage1_friendly_objective_count()
 	scenario_result_star_count = stars
 	var victory := stars > 0
+	print("[STAGE1_VICTORY_AUDIT] turn=%d trigger=stage1_deadline victory_reason=objective_control objective_count=%d calculated_stars=%d saved_stars=pending call_path=check_scenario_end>_check_stage1_end" % [round_number, stars, stars])
 	print("[Stage1Victory] turn_end=%d objectives=%d/3 stars=%d result=%s" % [round_number, stars, stars, "victory" if victory else "defeat"])
 	return {
 		"resolved": true,
@@ -1612,9 +1634,9 @@ func _event_round_value_for_id(event_id: String, fallback: int) -> int:
 	return fallback
 
 
-func check_scenario_end(round_number: int) -> Dictionary:
+func check_scenario_end(round_number: int, allow_round_settlement: bool = false) -> Dictionary:
 	if is_scenario("chapter1_greenwater_outpost"):
-		return _check_stage1_end(round_number)
+		return _check_stage1_end(round_number, allow_round_settlement)
 	if is_scenario("chapter1_dense_forest_battle"):
 		return _check_stage3_end(round_number)
 	if not is_scenario("chapter1_xuanhe_high_bridge") or battle_result_locked or hex_grid == null:

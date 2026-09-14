@@ -1,0 +1,10 @@
+{
+	"chapters": {
+		"chapter1": {
+			"mode": "vertical_scroll",
+			"content_version": 2,
+			"image": "res://assets/story_comics/chapter1/chapter1_intro_scroll_v2.png",
+			"normal_duration": 16.0
+		}
+	}
+}

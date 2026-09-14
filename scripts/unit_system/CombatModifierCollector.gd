@@ -13,7 +13,12 @@ static func collect(
 	for general_record_value: Variant in context.get("general_modifier_records", []):
 		if general_record_value is Dictionary:
 			var general_record := general_record_value as Dictionary
-			_append(records, String(general_record.get("source", "general")), float(general_record.get("value", 0.0)))
+			# Flat attack records are already applied through context.fixed_attack.
+			# They remain visible in diagnostics but never enter the percent total.
+			if _is_fixed_attack_record(general_record):
+				records.append(general_record.duplicate(true))
+			else:
+				_append(records, String(general_record.get("source", "general")), float(general_record.get("value", 0.0)))
 	_append(records, "attacker_terrain", float(context.get("attacker_terrain_attack", 0.0)))
 	_append(records, "target_terrain", -float(context.get("target_terrain_defense", 0.0)))
 	_append(records, "attacker_fortification", float(context.get("attacker_fortification", 0.0)))
@@ -38,13 +43,20 @@ static func collect(
 			_append(records, String(record.get("source", "defense_ability")), float(record.get("value", 0.0)))
 	var total: float = 0.0
 	for record_value: Variant in records:
-		total += float((record_value as Dictionary).get("value", 0.0))
+		var record := record_value as Dictionary
+		if _is_fixed_attack_record(record):
+			continue
+		total += float(record.get("value", 0.0))
 	return {"total": total, "records": records}
 
 
 static func _append(records: Array, source: String, value: float) -> void:
 	if not is_zero_approx(value):
 		records.append({"source": source, "value": value})
+
+
+static func _is_fixed_attack_record(record: Dictionary) -> bool:
+	return String(record.get("kind", "")) == "fixed_attack" or String(record.get("source", "")) == "player_aura_fixed_attack"
 
 
 static func _has_status(unit: Dictionary, status_id: String) -> bool:

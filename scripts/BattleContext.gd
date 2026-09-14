@@ -17,6 +17,9 @@ var difficulty_id: String = "story"
 var scenario_path: String = ""
 var resume_snapshot: Dictionary = {}
 var resume_requested: bool = false
+## Runtime-only state for one Godot process. It is intentionally separate from
+## ChapterProgress.intro_seen, which belongs to the permanent campaign save.
+var session_chapter_intro_seen: Dictionary = {}
 
 
 func setup_stage(
@@ -117,3 +120,14 @@ func is_resume_session() -> bool:
 
 func is_debug_stage() -> bool:
 	return launch_context == LAUNCH_CONTEXT_DEBUG_STAGE
+
+
+func has_seen_chapter_intro_this_session(chapter_id: String) -> bool:
+	return bool(session_chapter_intro_seen.get(chapter_id, false))
+
+
+func mark_chapter_intro_seen_this_session(chapter_id: String) -> void:
+	if chapter_id.is_empty():
+		return
+	session_chapter_intro_seen[chapter_id] = true
+	print("[BattleContext] session intro marked seen chapter=%s" % chapter_id)

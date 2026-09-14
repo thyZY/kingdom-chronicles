@@ -11,6 +11,7 @@ const BATTLE_ASSET_PREWARMER := preload("res://scripts/BattleAssetPrewarmer.gd")
 const GENERAL_REGISTRY := preload("res://scripts/generals/GeneralRegistry.gd")
 const PORTRAIT_RESOLVER := preload("res://scripts/generals/GeneralPortraitResolver.gd")
 const GENERAL_PORTRAIT_PLACEHOLDER := preload("res://assets/generals/portraits/general_placeholder.svg")
+const CHAPTER_INTRO_SCENE := preload("res://scenes/ui/ChapterIntroScroll.tscn")
 
 @onready var map_viewport: ColorRect = $MapViewport
 @onready var map_content: Control = $MapViewport/MapContent
@@ -34,6 +35,8 @@ const GENERAL_PORTRAIT_PLACEHOLDER := preload("res://assets/generals/portraits/g
 @onready var story_button: Button = $HUDLayer/StageInfoPanel/InfoHBox/RightBox/DifficultyButtons/StoryButton
 @onready var hard_button: Button = $HUDLayer/StageInfoPanel/InfoHBox/RightBox/DifficultyButtons/HardButton
 @onready var exit_button: Button = $HUDLayer/ExitButton
+@onready var story_replay_button: Button = $HUDLayer/StoryReplayButton
+@onready var chapter_intro_layer: CanvasLayer = $ChapterIntroLayer
 
 var stage_definitions: Dictionary = {}
 var selected_stage: Dictionary = {}
@@ -50,6 +53,8 @@ var stage_status_layer: Control = null
 var restart_confirmation_dialog: ConfirmationDialog = null
 var pending_start_stage_id := ""
 var stage_detail_close_button: Button = null
+var intro_replay_overlay: ChapterIntroScroll = null
+var _intro_restore_visibility: Dictionary = {}
 
 
 func _ready() -> void:
@@ -58,10 +63,12 @@ func _ready() -> void:
 		bgm_manager.call("play_chapter1_music")
 	_load_stage_definitions()
 	chapter_progress = get_node_or_null("/root/ChapterProgress")
+	var campaign_session := _is_campaign_session()
 	if chapter_progress != null and chapter_progress.has_method("reload_from_disk"):
-		# The battle scene clears BattleContext before returning here. Force a
-		# fresh formal-progress read so the map cannot retain a stale cache.
-		chapter_progress.call("reload_from_disk", true)
+		chapter_progress.call("reload_from_disk", campaign_session)
+	print("[Chapter1Map] campaign_session=%s" % str(campaign_session))
+	if campaign_session and chapter_progress != null and chapter_progress.has_method("is_stage_unlocked"):
+		print("[Chapter1Map] stage2_unlocked=%s" % str(bool(chapter_progress.call("is_stage_unlocked", CHAPTER_ID, "chapter1_xuanhe_high_bridge"))))
 	if chapter_progress != null and chapter_progress.has_signal("progress_changed"):
 		chapter_progress.progress_changed.connect(_refresh_progress_ui)
 	general_registry = GENERAL_REGISTRY.new()
@@ -75,6 +82,8 @@ func _ready() -> void:
 	story_button.pressed.connect(_on_story_button_pressed)
 	hard_button.pressed.connect(_on_hard_button_pressed)
 	exit_button.pressed.connect(_on_exit_button_pressed)
+	story_replay_button.pressed.connect(_on_story_replay_pressed)
+	story_replay_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_ensure_stage_status_layer()
 	_ensure_restart_confirmation_dialog()
 	_ensure_stage_detail_close_button()
@@ -88,6 +97,9 @@ func _ready() -> void:
 	exit_button.mouse_filter = Control.MOUSE_FILTER_STOP
 	stage_info_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	map_viewport.mouse_filter = Control.MOUSE_FILTER_PASS
+	story_replay_button.mouse_filter = Control.MOUSE_FILTER_STOP
+	story_replay_button.tooltip_text = "回看剧情"
+	story_replay_button.show()
 	map_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	reward_title.hide()
 	reward_gold.hide()
@@ -164,31 +176,85 @@ func _apply_stage_marker_state(marker: Button, stage_id: String) -> void:
 	var legacy_badge := marker.get_node_or_null("ProgressBadge") as Label
 	if legacy_badge != null:
 		legacy_badge.queue_free()
-	var badge := stage_status_layer.get_node_or_null("ProgressBadge_%s" % stage_id) as Label
-	if badge == null:
-		badge = Label.new()
+	var badge := stage_status_layer.get_node_or_null("ProgressBadge_%s" % stage_id) as Control
+	if badge == null or badge.get_node_or_null("LockedLabel") == null:
+		if badge != null:
+			badge.free()
+		badge = Control.new()
 		badge.name = "ProgressBadge_%s" % stage_id
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		stage_status_layer.add_child(badge)
+		_ensure_progress_badge_children(badge)
 	badge.z_index = 4
+	badge.position = marker.position
+	badge.size = Vector2(marker.size.x, marker.size.y + 42.0)
+	var locked_label := badge.get_node("LockedLabel") as Label
+	var star_row := badge.get_node("StarRow") as Control
 	if not unlocked:
 		# Keep lock and locked text in one stable node. Refreshing progress must
 		# not leave stale completion or star text behind.
-		badge.text = "🔒\n未解锁"
-		badge.add_theme_font_size_override("font_size", 21)
-		badge.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
-		badge.position = marker.position + Vector2(0.0, marker.size.y * 0.30)
-		badge.size = Vector2(marker.size.x, 82.0)
+		locked_label.text = "🔒\n未解锁"
+		locked_label.visible = true
+		locked_label.position = Vector2(0.0, marker.size.y * 0.30)
+		locked_label.size = Vector2(marker.size.x, 82.0)
+		star_row.hide()
 	else:
 		var historical_stars := _historical_best_stars(state)
-		badge.text = "★".repeat(historical_stars) if historical_stars > 0 else ""
-		badge.add_theme_font_size_override("font_size", 22)
-		badge.add_theme_color_override("font_color", Color(1.0, 0.84, 0.42, 1.0))
-		badge.position = marker.position + Vector2(0.0, marker.size.y + 2.0)
-		badge.size = Vector2(marker.size.x, 32.0)
+		locked_label.hide()
+		star_row.position = Vector2(0.0, marker.size.y + 2.0)
+		star_row.size = Vector2(marker.size.x, 40.0)
+		star_row.visible = historical_stars > 0
+		_refresh_progress_badge_stars(star_row, historical_stars, marker.size.x)
 	_refresh_stage_marker_overlay(marker, stage_id)
+
+
+func _ensure_progress_badge_children(badge: Control) -> void:
+	var locked_label := Label.new()
+	locked_label.name = "LockedLabel"
+	locked_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	locked_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	locked_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	locked_label.add_theme_font_size_override("font_size", 21)
+	locked_label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
+	badge.add_child(locked_label)
+
+	var star_row := Control.new()
+	star_row.name = "StarRow"
+	star_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	star_row.size = Vector2(116.0, 40.0)
+	badge.add_child(star_row)
+	for star_name: String in ["LeftStar", "CenterStar", "RightStar"]:
+		var star := Label.new()
+		star.name = star_name
+		star.text = "★"
+		star.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		star.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		star.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		star.add_theme_color_override("font_color", Color(1.0, 0.84, 0.42, 1.0))
+		star.add_theme_color_override("font_shadow_color", Color(0.10, 0.06, 0.02, 0.85))
+		star.add_theme_constant_override("shadow_offset_x", 1)
+		star.add_theme_constant_override("shadow_offset_y", 1)
+		star_row.add_child(star)
+
+
+func _refresh_progress_badge_stars(star_row: Control, historical_stars: int, marker_width: float) -> void:
+	var left_star := star_row.get_node("LeftStar") as Label
+	var center_star := star_row.get_node("CenterStar") as Label
+	var right_star := star_row.get_node("RightStar") as Label
+	var side_width := 36.0
+	var center_width := 44.0
+	left_star.position = Vector2(0.0, 2.0)
+	left_star.size = Vector2(side_width, 34.0)
+	center_star.position = Vector2((marker_width - center_width) * 0.5, 0.0)
+	center_star.size = Vector2(center_width, 40.0)
+	right_star.position = Vector2(marker_width - side_width, 2.0)
+	right_star.size = Vector2(side_width, 34.0)
+	left_star.add_theme_font_size_override("font_size", 21)
+	center_star.add_theme_font_size_override("font_size", 30)
+	right_star.add_theme_font_size_override("font_size", 21)
+	left_star.visible = historical_stars >= 2
+	center_star.visible = historical_stars == 1 or historical_stars >= 3
+	right_star.visible = historical_stars >= 2
 
 
 func _ensure_stage_status_layer() -> void:
@@ -354,6 +420,7 @@ func _show_stage_info(stage_id: String) -> void:
 	battle_asset_prewarmer.prewarm_stage(String(selected_stage.get("battle_map_path", "")))
 	screen_mask.show()
 	stage_info_panel.show()
+	story_replay_button.hide()
 	call_deferred("_sync_stage_detail_close_button")
 	if not _is_stage_unlocked(stage_id):
 		_show_progress_hint("尚未解锁")
@@ -445,12 +512,81 @@ func _close_stage_info() -> void:
 		stage_info_panel.hide()
 	if stage_detail_close_button != null and is_instance_valid(stage_detail_close_button):
 		stage_detail_close_button.hide()
+	if intro_replay_overlay == null or not is_instance_valid(intro_replay_overlay):
+		story_replay_button.show()
+
+
+func _on_story_replay_pressed() -> void:
+	if intro_replay_overlay != null and is_instance_valid(intro_replay_overlay):
+		return
+	_capture_and_hide_map_ui_for_intro()
+	intro_replay_overlay = CHAPTER_INTRO_SCENE.instantiate() as ChapterIntroScroll
+	if intro_replay_overlay == null:
+		_restore_map_ui_after_intro()
+		return
+	intro_replay_overlay.configure(CHAPTER_ID, ChapterIntroScroll.IntroMode.REPLAY)
+	intro_replay_overlay.finished.connect(_on_story_replay_finished.bind(intro_replay_overlay))
+	chapter_intro_layer.add_child(intro_replay_overlay)
+	print("[CHAPTER_INTRO_REPLAY] OPEN chapter=%s" % CHAPTER_ID)
+
+
+func _on_story_replay_finished(result: String, overlay: ChapterIntroScroll) -> void:
+	if overlay != intro_replay_overlay:
+		return
+	print("[CHAPTER_INTRO_REPLAY] CLOSE chapter=%s result=%s" % [CHAPTER_ID, result])
+	if is_instance_valid(overlay):
+		overlay.queue_free()
+	intro_replay_overlay = null
+	_restore_map_ui_after_intro()
+
+
+func _capture_and_hide_map_ui_for_intro() -> void:
+	var progress_hint := get_node_or_null("HUDLayer/ProgressHint") as Control
+	_intro_restore_visibility = {
+		"exit_button": exit_button.visible,
+		"story_replay_button": story_replay_button.visible,
+		"screen_mask": screen_mask.visible,
+		"stage_info_panel": stage_info_panel.visible,
+		"stage_detail_close_button": stage_detail_close_button != null and is_instance_valid(stage_detail_close_button) and stage_detail_close_button.visible,
+		"progress_hint": progress_hint != null and progress_hint.visible,
+	}
+	exit_button.hide()
+	story_replay_button.hide()
+	screen_mask.hide()
+	stage_info_panel.hide()
+	if stage_detail_close_button != null and is_instance_valid(stage_detail_close_button):
+		stage_detail_close_button.hide()
+	if progress_hint != null:
+		progress_hint.hide()
+
+
+func _restore_map_ui_after_intro() -> void:
+	if _intro_restore_visibility.is_empty():
+		story_replay_button.show()
+		return
+	exit_button.visible = bool(_intro_restore_visibility.get("exit_button", false))
+	story_replay_button.visible = bool(_intro_restore_visibility.get("story_replay_button", false))
+	screen_mask.visible = bool(_intro_restore_visibility.get("screen_mask", false))
+	stage_info_panel.visible = bool(_intro_restore_visibility.get("stage_info_panel", false))
+	if stage_detail_close_button != null and is_instance_valid(stage_detail_close_button):
+		stage_detail_close_button.visible = bool(_intro_restore_visibility.get("stage_detail_close_button", false))
+	var progress_hint := get_node_or_null("HUDLayer/ProgressHint") as Control
+	if progress_hint != null:
+		progress_hint.visible = bool(_intro_restore_visibility.get("progress_hint", false))
+	_intro_restore_visibility.clear()
+	if stage_info_panel.visible:
+		call_deferred("_sync_stage_detail_close_button")
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE and stage_info_panel.visible:
 		_close_stage_info()
 		get_viewport().set_input_as_handled()
+
+
+func _is_debug_stage() -> bool:
+	var battle_context := get_node_or_null("/root/BattleContext")
+	return battle_context != null and battle_context.has_method("is_debug_stage") and bool(battle_context.call("is_debug_stage"))
 
 
 func _on_screen_mask_gui_input(event: InputEvent) -> void:

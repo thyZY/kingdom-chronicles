@@ -1,8 +1,9 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/Chapter1Map.gd" id="1_tutorial_map"]
 [ext_resource type="Texture2D" path="res://assets/ui/chapter1/chapter1_map_background.png" id="2_tutorial_map_background"]
 [ext_resource type="Texture2D" path="res://assets/ui/chapter1/stage_flag_clan_green.png" id="3_tutorial_stage_flag"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/story_scroll.svg" id="4_story_scroll"]
 
 [sub_resource type="StyleBoxFlat" id="2"]
 bg_color = Color(0.12, 0.14, 0.16, 0.95)
@@ -120,6 +121,42 @@ corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="13_story_replay_normal"]
+bg_color = Color(0.16, 0.10, 0.055, 0.88)
+border_color = Color(0.55, 0.36, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="14_story_replay_hover"]
+bg_color = Color(0.22, 0.14, 0.075, 0.96)
+border_color = Color(0.78, 0.56, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="15_story_replay_pressed"]
+bg_color = Color(0.11, 0.07, 0.035, 0.96)
+border_color = Color(0.62, 0.42, 0.21, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
 
 [node name="Chapter1Map" type="Control"]
 layout_mode = 3
@@ -254,6 +291,9 @@ mouse_filter = 2
 z_index = 30
 mouse_behavior_recursive = 0
 
+[node name="ChapterIntroLayer" type="CanvasLayer" parent="."]
+layer = 100
+
 [node name="ExitButton" type="Button" parent="HUDLayer"]
 layout_mode = 1
 anchors_preset = 0
@@ -272,6 +312,32 @@ theme_override_styles/normal = SubResource("5")
 theme_override_styles/hover = SubResource("6")
 theme_override_styles/pressed = SubResource("7")
 text = "退出"
+
+[node name="StoryReplayButton" type="Button" parent="HUDLayer"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -88.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+z_index = 220
+mouse_filter = 0
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.83, 1)
+theme_override_styles/normal = SubResource("13_story_replay_normal")
+theme_override_styles/hover = SubResource("14_story_replay_hover")
+theme_override_styles/pressed = SubResource("15_story_replay_pressed")
+icon = ExtResource("4_story_scroll")
+expand_icon = true
+icon_max_width = 38
+flat = false
+text = ""
 
 [node name="ScreenMask" type="ColorRect" parent="HUDLayer"]
 visible = false

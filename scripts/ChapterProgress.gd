@@ -7,7 +7,7 @@ extends Node
 const SAVE_PATH := "user://chapter_progress.json"
 const ACTIVE_BATTLE_SAVE_PATH := "user://active_battle_save.json"
 const STAGE_DATA_PATH := "res://data/stages.json"
-const SCHEMA_VERSION := 2
+const SCHEMA_VERSION := 3
 const ACTIVE_BATTLE_SCHEMA_VERSION := 1
 
 var progress: Dictionary = {}
@@ -82,6 +82,7 @@ func _default_progress() -> Dictionary:
 			stages[String(ordered[index])] = _default_stage_state(index == 0)
 		chapters[chapter_id] = {
 			"chapter_unlocked": chapter_id == "chapter1",
+			"intro_seen": false,
 			"stages": stages,
 		}
 	return {"schema_version": SCHEMA_VERSION, "chapters": chapters}
@@ -121,6 +122,9 @@ func _migrate_progress(candidate: Dictionary) -> Dictionary:
 			# Unlocks are one-way. A malformed/older false value must never
 			# downgrade a chapter that is already available in the default state.
 			target_chapter["chapter_unlocked"] = bool(target_chapter["chapter_unlocked"]) or bool(source_chapter.get("chapter_unlocked", false))
+		# Chapter introductions are independent from stage completion. Preserve
+		# the flag across schema upgrades, while keeping legacy saves replayable.
+		target_chapter["intro_seen"] = bool(source_chapter.get("intro_seen", target_chapter.get("intro_seen", false)))
 		var target_stages: Dictionary = target_chapter.get("stages", {}) as Dictionary
 		var source_stages: Dictionary = source_chapter.get("stages", {}) as Dictionary
 		for stage_id_value: Variant in target_stages.keys():
@@ -176,6 +180,7 @@ func load_progress() -> bool:
 		progress = _default_progress()
 		return save_progress()
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
 	if not _progress_is_valid(parsed):
 		push_warning("[ChapterProgress] corrupt or incompatible save, using default: %s" % SAVE_PATH)
 		progress = _default_progress()
@@ -374,6 +379,29 @@ func stage_progress(chapter_id: String, stage_id: String) -> Dictionary:
 func is_story_completed(chapter_id: String, stage_id: String) -> bool:
 	var state := stage_progress(chapter_id, stage_id)
 	return bool(state.get("story_completed", false))
+
+
+func has_seen_chapter_intro(chapter_id: String) -> bool:
+	var chapter: Dictionary = (progress.get("chapters", {}) as Dictionary).get(chapter_id, {}) as Dictionary
+	return bool(chapter.get("intro_seen", false))
+
+
+func mark_chapter_intro_seen(chapter_id: String) -> bool:
+	if not progress.has("chapters"):
+		push_warning("[ChapterProgress] intro flag ignored because progress is not loaded")
+		return false
+	var chapters: Dictionary = progress.get("chapters", {}) as Dictionary
+	var chapter: Dictionary = chapters.get(chapter_id, {}) as Dictionary
+	if chapter.is_empty():
+		push_warning("[ChapterProgress] unknown chapter intro ignored chapter=%s" % chapter_id)
+		return false
+	if bool(chapter.get("intro_seen", false)):
+		return true
+	chapter["intro_seen"] = true
+	chapters[chapter_id] = chapter
+	progress["chapters"] = chapters
+	print("[ChapterProgress] chapter intro marked seen chapter=%s" % chapter_id)
+	return save_progress()
 
 
 func record_stage_result(chapter_id: String, stage_id: String, difficulty: String, completed: bool, stars: int = 0) -> bool:

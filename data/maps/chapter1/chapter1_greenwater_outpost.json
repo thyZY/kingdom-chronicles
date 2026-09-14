@@ -580,17 +580,17 @@
     {
       "q": 9.0,
       "r": 0.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 10.0,
       "r": 0.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 11.0,
       "r": 0.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 12.0,
@@ -600,12 +600,12 @@
     {
       "q": 13.0,
       "r": 0.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 14.0,
       "r": 0.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 15.0,
@@ -615,27 +615,27 @@
     {
       "q": 16.0,
       "r": 0.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 17.0,
       "r": 0.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest"
     },
     {
       "q": 18.0,
       "r": 0.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 19.0,
       "r": 0.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 20.0,
       "r": 0.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 21.0,
@@ -645,17 +645,17 @@
     {
       "q": 22.0,
       "r": 0.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 23.0,
       "r": 0.0,
-      "terrain": "hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 24.0,
       "r": 0.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 25.0,
@@ -670,7 +670,7 @@
     {
       "q": 27.0,
       "r": 0.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 28.0,
@@ -685,7 +685,7 @@
     {
       "q": 30.0,
       "r": 0.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 31.0,
@@ -700,23 +700,23 @@
     {
       "q": 33.0,
       "r": 0.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 34.0,
       "r": 0.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 35.0,
       "r": 0.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 36.0,
       "r": 0.0,
       "road": false,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 37.0,
@@ -761,32 +761,32 @@
     {
       "q": 11.0,
       "r": 1.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 12.0,
       "r": 1.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 13.0,
       "r": 1.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 14.0,
       "r": 1.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 15.0,
       "r": 1.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 16.0,
       "r": 1.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 17.0,
@@ -796,12 +796,12 @@
     {
       "q": 18.0,
       "r": 1.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 19.0,
       "r": 1.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 20.0,
@@ -811,12 +811,12 @@
     {
       "q": 21.0,
       "r": 1.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 22.0,
       "r": 1.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 23.0,
@@ -836,7 +836,7 @@
     {
       "q": 26.0,
       "r": 1.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 27.0,
@@ -846,12 +846,12 @@
     {
       "q": 28.0,
       "r": 1.0,
-      "terrain": "hill"
+      "terrain": "rainforest_hill"
     },
     {
       "q": 29.0,
       "r": 1.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 30.0,
@@ -866,7 +866,7 @@
     {
       "q": 32.0,
       "r": 1.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 33.0,
@@ -881,7 +881,7 @@
     {
       "q": 35.0,
       "r": 1.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 36.0,
@@ -932,17 +932,17 @@
     {
       "q": 10.0,
       "r": 2.0,
-      "terrain": "hill"
+      "terrain": "rainforest_hill"
     },
     {
       "q": 11.0,
       "r": 2.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 12.0,
       "r": 2.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 13.0,
@@ -952,12 +952,12 @@
     {
       "q": 14.0,
       "r": 2.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 15.0,
       "r": 2.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 16.0,
@@ -967,37 +967,37 @@
     {
       "q": 17.0,
       "r": 2.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 18.0,
       "r": 2.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 19.0,
       "r": 2.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 20.0,
       "r": 2.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 21.0,
       "r": 2.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 22.0,
       "r": 2.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 23.0,
       "r": 2.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 24.0,
@@ -1007,7 +1007,7 @@
     {
       "q": 25.0,
       "r": 2.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 26.0,
@@ -1037,7 +1037,7 @@
     {
       "q": 31.0,
       "r": 2.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 32.0,
@@ -1047,12 +1047,12 @@
     {
       "q": 33.0,
       "r": 2.0,
-      "terrain": "hill"
+      "terrain": "rainforest_hill"
     },
     {
       "q": 34.0,
       "r": 2.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 35.0,
@@ -1063,7 +1063,7 @@
       "q": 36.0,
       "r": 2.0,
       "road": false,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 37.0,
@@ -1097,7 +1097,7 @@
     {
       "q": 9.0,
       "r": 3.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 10.0,
@@ -1112,32 +1112,32 @@
     {
       "q": 12.0,
       "r": 3.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 13.0,
       "r": 3.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 14.0,
       "r": 3.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 15.0,
       "r": 3.0,
-      "terrain": "hill"
+      "terrain": "forest"
     },
     {
       "q": 16.0,
       "r": 3.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 17.0,
       "r": 3.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 18.0,
@@ -1147,22 +1147,22 @@
     {
       "q": 19.0,
       "r": 3.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 20.0,
       "r": 3.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 21.0,
       "r": 3.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 22.0,
       "r": 3.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 23.0,
@@ -1172,7 +1172,7 @@
     {
       "q": 24.0,
       "r": 3.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 25.0,
@@ -1187,7 +1187,7 @@
     {
       "q": 27.0,
       "r": 3.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 28.0,
@@ -1202,7 +1202,7 @@
     {
       "q": 30.0,
       "r": 3.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 31.0,
@@ -1217,7 +1217,7 @@
     {
       "q": 33.0,
       "r": 3.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 34.0,
@@ -1227,7 +1227,7 @@
     {
       "q": 35.0,
       "r": 3.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 36.0,
@@ -1267,7 +1267,7 @@
     {
       "q": 8.0,
       "r": 4.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 9.0,
@@ -1282,12 +1282,12 @@
     {
       "q": 11.0,
       "r": 4.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 12.0,
       "r": 4.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 13.0,
@@ -1302,12 +1302,12 @@
     {
       "q": 15.0,
       "r": 4.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 16.0,
       "r": 4.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 17.0,
@@ -1317,12 +1317,12 @@
     {
       "q": 18.0,
       "r": 4.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 19.0,
       "r": 4.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 20.0,
@@ -1332,12 +1332,12 @@
     {
       "q": 21.0,
       "r": 4.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 22.0,
       "r": 4.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 23.0,
@@ -1357,7 +1357,7 @@
     {
       "q": 26.0,
       "r": 4.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 27.0,
@@ -1372,7 +1372,7 @@
     {
       "q": 29.0,
       "r": 4.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 30.0,
@@ -1387,7 +1387,7 @@
     {
       "q": 32.0,
       "r": 4.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 33.0,
@@ -1402,13 +1402,13 @@
     {
       "q": 35.0,
       "r": 4.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 36.0,
       "r": 4.0,
       "road": false,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 37.0,
@@ -1431,7 +1431,7 @@
     {
       "q": 7.0,
       "r": 5.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 8.0,
@@ -1446,7 +1446,7 @@
     {
       "q": 10.0,
       "r": 5.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 11.0,
@@ -1466,12 +1466,12 @@
     {
       "q": 14.0,
       "r": 5.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 15.0,
       "r": 5.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 16.0,
@@ -1481,47 +1481,47 @@
     {
       "q": 17.0,
       "r": 5.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 18.0,
       "r": 5.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 19.0,
       "r": 5.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 20.0,
       "r": 5.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 21.0,
       "r": 5.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 22.0,
       "r": 5.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 23.0,
       "r": 5.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 24.0,
       "r": 5.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 25.0,
       "r": 5.0,
-      "terrain": "hill"
+      "terrain": "rainforest_hill"
     },
     {
       "q": 26.0,
@@ -1536,7 +1536,7 @@
     {
       "q": 28.0,
       "r": 5.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 29.0,
@@ -1551,7 +1551,7 @@
     {
       "q": 31.0,
       "r": 5.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 32.0,
@@ -1566,7 +1566,7 @@
     {
       "q": 34.0,
       "r": 5.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 35.0,
@@ -1600,7 +1600,7 @@
     {
       "q": 6.0,
       "r": 6.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 7.0,
@@ -1620,27 +1620,27 @@
     {
       "q": 10.0,
       "r": 6.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 11.0,
       "r": 6.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 12.0,
       "r": 6.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 13.0,
       "r": 6.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 14.0,
       "r": 6.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 15.0,
@@ -1650,7 +1650,7 @@
     {
       "q": 16.0,
       "r": 6.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest"
     },
     {
       "q": 17.0,
@@ -1685,7 +1685,7 @@
     {
       "q": 23.0,
       "r": 6.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 24.0,
@@ -1695,27 +1695,27 @@
     {
       "q": 25.0,
       "r": 6.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 26.0,
       "r": 6.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 27.0,
       "r": 6.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 28.0,
       "r": 6.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 29.0,
       "r": 6.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 30.0,
@@ -1730,7 +1730,7 @@
     {
       "q": 32.0,
       "r": 6.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 33.0,
@@ -1778,7 +1778,7 @@
     {
       "q": 8.0,
       "r": 7.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 9.0,
@@ -1793,32 +1793,32 @@
     {
       "q": 11.0,
       "r": 7.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 12.0,
       "r": 7.0,
-      "terrain": "hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 13.0,
       "r": 7.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 14.0,
       "r": 7.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 15.0,
       "r": 7.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 16.0,
       "r": 7.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 17.0,
@@ -1843,12 +1843,12 @@
     {
       "q": 21.0,
       "r": 7.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 22.0,
       "r": 7.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 23.0,
@@ -1873,12 +1873,12 @@
     {
       "q": 27.0,
       "r": 7.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 28.0,
       "r": 7.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 29.0,
@@ -1888,7 +1888,7 @@
     {
       "q": 30.0,
       "r": 7.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 31.0,
@@ -1937,12 +1937,12 @@
     {
       "q": 5.0,
       "r": 8.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 6.0,
       "r": 8.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 7.0,
@@ -2018,12 +2018,12 @@
     {
       "q": 19.0,
       "r": 8.0,
-      "terrain": "rainforest"
+      "terrain": "hill"
     },
     {
       "q": 20.0,
       "r": 8.0,
-      "terrain": "forest"
+      "terrain": "hill"
     },
     {
       "q": 21.0,
@@ -2053,22 +2053,22 @@
     {
       "q": 26.0,
       "r": 8.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 27.0,
       "r": 8.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 28.0,
       "r": 8.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 29.0,
       "r": 8.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 30.0,
@@ -2089,7 +2089,7 @@
     {
       "q": 33.0,
       "r": 8.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 34.0,
@@ -2121,17 +2121,17 @@
     {
       "q": 6.0,
       "r": 9.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 7.0,
       "r": 9.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 8.0,
       "r": 9.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 9.0,
@@ -2141,17 +2141,17 @@
     {
       "q": 10.0,
       "r": 9.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 11.0,
       "r": 9.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 12.0,
       "r": 9.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 13.0,
@@ -2177,12 +2177,12 @@
     {
       "q": 17.0,
       "r": 9.0,
-      "terrain": "rainforest"
+      "terrain": "hill"
     },
     {
       "q": 18.0,
       "r": 9.0,
-      "terrain": "forest"
+      "terrain": "hill"
     },
     {
       "q": 19.0,
@@ -2212,7 +2212,7 @@
     {
       "q": 24.0,
       "r": 9.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 25.0,
@@ -2227,7 +2227,7 @@
     {
       "q": 27.0,
       "r": 9.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 28.0,
@@ -2237,7 +2237,7 @@
     {
       "q": 29.0,
       "r": 9.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 30.0,
@@ -2305,27 +2305,27 @@
     {
       "q": 8.0,
       "r": 10.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 9.0,
       "r": 10.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 10.0,
       "r": 10.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 11.0,
       "r": 10.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 12.0,
       "r": 10.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 13.0,
@@ -2371,12 +2371,12 @@
     {
       "q": 21.0,
       "r": 10.0,
-      "terrain": "rainforest_hill"
+      "terrain": "hill"
     },
     {
       "q": 22.0,
       "r": 10.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 23.0,
@@ -2391,7 +2391,7 @@
     {
       "q": 25.0,
       "r": 10.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 26.0,
@@ -2401,12 +2401,12 @@
     {
       "q": 27.0,
       "r": 10.0,
-      "terrain": "hill"
+      "terrain": "rainforest"
     },
     {
       "q": 28.0,
       "r": 10.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 29.0,
@@ -2437,7 +2437,7 @@
     {
       "q": 34.0,
       "r": 10.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 35.0,
@@ -2458,7 +2458,7 @@
     {
       "q": 5.0,
       "r": 11.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 6.0,
@@ -2468,7 +2468,7 @@
     {
       "q": 7.0,
       "r": 11.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 8.0,
@@ -2503,7 +2503,7 @@
     {
       "q": 14.0,
       "r": 11.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 15.0,
@@ -2523,7 +2523,7 @@
     {
       "q": 18.0,
       "r": 11.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 19.0,
@@ -2533,7 +2533,7 @@
     {
       "q": 20.0,
       "r": 11.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 21.0,
@@ -2548,7 +2548,7 @@
     {
       "q": 23.0,
       "r": 11.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 24.0,
@@ -2659,12 +2659,12 @@
     {
       "q": 11.0,
       "r": 12.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 12.0,
       "r": 12.0,
-      "terrain": "forest"
+      "terrain": "hill"
     },
     {
       "q": 13.0,
@@ -2679,7 +2679,7 @@
     {
       "q": 15.0,
       "r": 12.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 16.0,
@@ -2909,17 +2909,17 @@
     {
       "q": 28.0,
       "r": 13.0,
-      "terrain": "forest"
+      "terrain": "hill"
     },
     {
       "q": 29.0,
       "r": 13.0,
-      "terrain": "rainforest_hill"
+      "terrain": "hill"
     },
     {
       "q": 30.0,
       "r": 13.0,
-      "terrain": "rainforest"
+      "terrain": "hill"
     },
     {
       "q": 31.0,
@@ -2974,7 +2974,7 @@
     {
       "q": 7.0,
       "r": 14.0,
-      "terrain": "rainforest"
+      "terrain": "hill"
     },
     {
       "q": 8.0,
@@ -3019,7 +3019,7 @@
     {
       "q": 16.0,
       "r": 14.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 17.0,
@@ -3029,22 +3029,22 @@
     {
       "q": 18.0,
       "r": 14.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 19.0,
       "r": 14.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 20.0,
       "r": 14.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 21.0,
       "r": 14.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 22.0,
@@ -3069,7 +3069,7 @@
     {
       "q": 26.0,
       "r": 14.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 27.0,
@@ -3079,7 +3079,7 @@
     {
       "q": 28.0,
       "r": 14.0,
-      "terrain": "rainforest"
+      "terrain": "hill"
     },
     {
       "q": 29.0,
@@ -3129,7 +3129,7 @@
     {
       "q": 5.0,
       "r": 15.0,
-      "terrain": "rainforest"
+      "terrain": "hill"
     },
     {
       "q": 6.0,
@@ -3164,7 +3164,7 @@
     {
       "q": 12.0,
       "r": 15.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 13.0,
@@ -3174,27 +3174,27 @@
     {
       "q": 14.0,
       "r": 15.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 15.0,
       "r": 15.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 16.0,
       "r": 15.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 17.0,
       "r": 15.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 18.0,
       "r": 15.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 19.0,
@@ -3204,27 +3204,27 @@
     {
       "q": 20.0,
       "r": 15.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 21.0,
       "r": 15.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 22.0,
       "r": 15.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 23.0,
       "r": 15.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 24.0,
       "r": 15.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 25.0,
@@ -3276,7 +3276,7 @@
     {
       "q": 33.0,
       "r": 15.0,
-      "terrain": "rainforest"
+      "terrain": "hill"
     },
     {
       "q": 34.0,
@@ -3296,12 +3296,12 @@
     {
       "q": 3.0,
       "r": 16.0,
-      "terrain": "rainforest_hill"
+      "terrain": "hill"
     },
     {
       "q": 4.0,
       "r": 16.0,
-      "terrain": "forest"
+      "terrain": "hill"
     },
     {
       "q": 5.0,
@@ -3346,22 +3346,22 @@
     {
       "q": 13.0,
       "r": 16.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 14.0,
       "r": 16.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 15.0,
       "r": 16.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 16.0,
       "r": 16.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 17.0,
@@ -3376,7 +3376,7 @@
     {
       "q": 19.0,
       "r": 16.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 20.0,
@@ -3386,12 +3386,12 @@
     {
       "q": 21.0,
       "r": 16.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 22.0,
       "r": 16.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 23.0,
@@ -3401,7 +3401,7 @@
     {
       "q": 24.0,
       "r": 16.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 25.0,
@@ -3451,12 +3451,12 @@
     {
       "q": 1.0,
       "r": 17.0,
-      "terrain": "rainforest"
+      "terrain": "hill"
     },
     {
       "q": 2.0,
       "r": 17.0,
-      "terrain": "forest"
+      "terrain": "hill"
     },
     {
       "q": 3.0,
@@ -3486,7 +3486,7 @@
     {
       "q": 8.0,
       "r": 17.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 9.0,
@@ -3637,7 +3637,7 @@
     {
       "q": 0.0,
       "r": 18.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 1.0,
@@ -3667,7 +3667,7 @@
     {
       "q": 6.0,
       "r": 18.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 7.0,
@@ -3682,7 +3682,7 @@
     {
       "q": 9.0,
       "r": 18.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 10.0,
@@ -3702,7 +3702,7 @@
     {
       "q": 13.0,
       "r": 18.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 14.0,
@@ -3712,27 +3712,27 @@
     {
       "q": 15.0,
       "r": 18.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 16.0,
       "r": 18.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 17.0,
       "r": 18.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 18.0,
       "r": 18.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 19.0,
       "r": 18.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 20.0,
@@ -3742,7 +3742,7 @@
     {
       "q": 21.0,
       "r": 18.0,
-      "terrain": "hill"
+      "terrain": "rainforest_hill"
     },
     {
       "q": 22.0,
@@ -3762,7 +3762,7 @@
     {
       "q": 25.0,
       "r": 18.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 26.0,
@@ -3782,22 +3782,22 @@
     {
       "q": 29.0,
       "r": 18.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 30.0,
       "r": 18.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 31.0,
       "r": 18.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 32.0,
       "r": 18.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 0.0,
@@ -3822,7 +3822,7 @@
     {
       "q": 4.0,
       "r": 19.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 5.0,
@@ -3837,12 +3837,12 @@
     {
       "q": 7.0,
       "r": 19.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 8.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 9.0,
@@ -3857,7 +3857,7 @@
     {
       "q": 11.0,
       "r": 19.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 12.0,
@@ -3877,17 +3877,17 @@
     {
       "q": 15.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 16.0,
       "r": 19.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 17.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 18.0,
@@ -3897,72 +3897,72 @@
     {
       "q": 19.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 20.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 21.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 22.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 23.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 24.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 25.0,
       "r": 19.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 26.0,
       "r": 19.0,
-      "terrain": "hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 27.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 28.0,
       "r": 19.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 29.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 30.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 31.0,
       "r": 19.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 32.0,
       "r": 19.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": -1.0,
@@ -3983,7 +3983,7 @@
     {
       "q": 2.0,
       "r": 20.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 3.0,
@@ -3993,12 +3993,12 @@
     {
       "q": 4.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 5.0,
       "r": 20.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 6.0,
@@ -4008,27 +4008,27 @@
     {
       "q": 7.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 8.0,
       "r": 20.0,
-      "terrain": "hill"
+      "terrain": "rainforest_hill"
     },
     {
       "q": 9.0,
       "r": 20.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 10.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 11.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 12.0,
@@ -4043,82 +4043,82 @@
     {
       "q": 14.0,
       "r": 20.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 15.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 16.0,
       "r": 20.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 17.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 18.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 19.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 20.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 21.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 22.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 23.0,
       "r": 20.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 24.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 25.0,
       "r": 20.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 26.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 27.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 28.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 29.0,
       "r": 20.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 30.0,
@@ -4128,7 +4128,7 @@
     {
       "q": 31.0,
       "r": 20.0,
-      "terrain": "hill"
+      "terrain": "forest_hill"
     },
     {
       "q": -1.0,
@@ -4139,7 +4139,7 @@
     {
       "q": 0.0,
       "r": 21.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 1.0,
@@ -4154,12 +4154,12 @@
     {
       "q": 3.0,
       "r": 21.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 4.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 5.0,
@@ -4169,7 +4169,7 @@
     {
       "q": 6.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 7.0,
@@ -4179,22 +4179,22 @@
     {
       "q": 8.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 9.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 10.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 11.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 12.0,
@@ -4204,12 +4204,12 @@
     {
       "q": 13.0,
       "r": 21.0,
-      "terrain": "hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 14.0,
       "r": 21.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 15.0,
@@ -4229,7 +4229,7 @@
     {
       "q": 18.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 19.0,
@@ -4244,37 +4244,37 @@
     {
       "q": 21.0,
       "r": 21.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 22.0,
       "r": 21.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 23.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "forest"
     },
     {
       "q": 24.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 25.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 26.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 27.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 28.0,
@@ -4284,17 +4284,17 @@
     {
       "q": 29.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": 30.0,
       "r": 21.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 31.0,
       "r": 21.0,
-      "terrain": "plain"
+      "terrain": "rainforest"
     },
     {
       "q": -2.0,
@@ -4311,17 +4311,17 @@
     {
       "q": 0.0,
       "r": 22.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 1.0,
       "r": 22.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 2.0,
       "r": 22.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 3.0,
@@ -4336,7 +4336,7 @@
     {
       "q": 5.0,
       "r": 22.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 6.0,
@@ -4351,7 +4351,7 @@
     {
       "q": 8.0,
       "r": 22.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 9.0,
@@ -4366,7 +4366,7 @@
     {
       "q": 11.0,
       "r": 22.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 12.0,
@@ -4381,22 +4381,22 @@
     {
       "q": 14.0,
       "r": 22.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 15.0,
       "r": 22.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 16.0,
       "r": 22.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 17.0,
       "r": 22.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 18.0,
@@ -4406,7 +4406,7 @@
     {
       "q": 19.0,
       "r": 22.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 20.0,
@@ -4416,17 +4416,17 @@
     {
       "q": 21.0,
       "r": 22.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 22.0,
       "r": 22.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 23.0,
       "r": 22.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 24.0,
@@ -4441,7 +4441,7 @@
     {
       "q": 26.0,
       "r": 22.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 27.0,
@@ -4456,7 +4456,7 @@
     {
       "q": 29.0,
       "r": 22.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 30.0,
@@ -4483,12 +4483,12 @@
     {
       "q": 1.0,
       "r": 23.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 2.0,
       "r": 23.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 3.0,
@@ -4498,7 +4498,7 @@
     {
       "q": 4.0,
       "r": 23.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 5.0,
@@ -4513,7 +4513,7 @@
     {
       "q": 7.0,
       "r": 23.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 8.0,
@@ -4528,7 +4528,7 @@
     {
       "q": 10.0,
       "r": 23.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 11.0,
@@ -4543,7 +4543,7 @@
     {
       "q": 13.0,
       "r": 23.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 14.0,
@@ -4553,47 +4553,47 @@
     {
       "q": 15.0,
       "r": 23.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 16.0,
       "r": 23.0,
-      "terrain": "rainforest_hill"
+      "terrain": "plain"
     },
     {
       "q": 17.0,
       "r": 23.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 18.0,
       "r": 23.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 19.0,
       "r": 23.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 20.0,
       "r": 23.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 21.0,
       "r": 23.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 22.0,
       "r": 23.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 23.0,
       "r": 23.0,
-      "terrain": "hill"
+      "terrain": "rainforest_hill"
     },
     {
       "q": 24.0,
@@ -4603,7 +4603,7 @@
     {
       "q": 25.0,
       "r": 23.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 26.0,
@@ -4618,7 +4618,7 @@
     {
       "q": 28.0,
       "r": 23.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 29.0,
@@ -4651,22 +4651,22 @@
     {
       "q": 0.0,
       "r": 24.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 1.0,
       "r": 24.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 2.0,
       "r": 24.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 3.0,
       "r": 24.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 4.0,
@@ -4676,12 +4676,12 @@
     {
       "q": 5.0,
       "r": 24.0,
-      "terrain": "hill"
+      "terrain": "rainforest_hill"
     },
     {
       "q": 6.0,
       "r": 24.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 7.0,
@@ -4696,7 +4696,7 @@
     {
       "q": 9.0,
       "r": 24.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 10.0,
@@ -4711,7 +4711,7 @@
     {
       "q": 12.0,
       "r": 24.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 13.0,
@@ -4721,37 +4721,37 @@
     {
       "q": 14.0,
       "r": 24.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 15.0,
       "r": 24.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 16.0,
       "r": 24.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 17.0,
       "r": 24.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 18.0,
       "r": 24.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 19.0,
       "r": 24.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 20.0,
       "r": 24.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 21.0,
@@ -4771,7 +4771,7 @@
     {
       "q": 24.0,
       "r": 24.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 25.0,
@@ -4786,12 +4786,12 @@
     {
       "q": 27.0,
       "r": 24.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 28.0,
       "r": 24.0,
-      "terrain": "hill"
+      "terrain": "rainforest_hill"
     },
     {
       "q": 29.0,
@@ -4819,17 +4819,17 @@
     {
       "q": 0.0,
       "r": 25.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 1.0,
       "r": 25.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 2.0,
       "r": 25.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 3.0,
@@ -4844,7 +4844,7 @@
     {
       "q": 5.0,
       "r": 25.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 6.0,
@@ -4859,7 +4859,7 @@
     {
       "q": 8.0,
       "r": 25.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 9.0,
@@ -4869,12 +4869,12 @@
     {
       "q": 10.0,
       "r": 25.0,
-      "terrain": "hill"
+      "terrain": "rainforest_hill"
     },
     {
       "q": 11.0,
       "r": 25.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 12.0,
@@ -4889,32 +4889,32 @@
     {
       "q": 14.0,
       "r": 25.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 15.0,
       "r": 25.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 16.0,
       "r": 25.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 17.0,
       "r": 25.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 18.0,
       "r": 25.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 19.0,
       "r": 25.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 20.0,
@@ -4924,17 +4924,17 @@
     {
       "q": 21.0,
       "r": 25.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 22.0,
       "r": 25.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 23.0,
       "r": 25.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 24.0,
@@ -4949,7 +4949,7 @@
     {
       "q": 26.0,
       "r": 25.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 27.0,
@@ -4964,7 +4964,7 @@
     {
       "q": 29.0,
       "r": 25.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": -4.0,
@@ -4993,17 +4993,17 @@
     {
       "q": 0.0,
       "r": 26.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 1.0,
       "r": 26.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 2.0,
       "r": 26.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 3.0,
@@ -5013,7 +5013,7 @@
     {
       "q": 4.0,
       "r": 26.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 5.0,
@@ -5043,7 +5043,7 @@
     {
       "q": 10.0,
       "r": 26.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 11.0,
@@ -5058,12 +5058,12 @@
     {
       "q": 13.0,
       "r": 26.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 14.0,
       "r": 26.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 15.0,
@@ -5073,32 +5073,32 @@
     {
       "q": 16.0,
       "r": 26.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 17.0,
       "r": 26.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 18.0,
       "r": 26.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 19.0,
       "r": 26.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 20.0,
       "r": 26.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 21.0,
       "r": 26.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 22.0,
@@ -5118,7 +5118,7 @@
     {
       "q": 25.0,
       "r": 26.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 26.0,
@@ -5133,7 +5133,7 @@
     {
       "q": 28.0,
       "r": 26.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": -4.0,
@@ -5162,22 +5162,22 @@
     {
       "q": 0.0,
       "r": 27.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 1.0,
       "r": 27.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 2.0,
       "r": 27.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 3.0,
       "r": 27.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 4.0,
@@ -5192,7 +5192,7 @@
     {
       "q": 6.0,
       "r": 27.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 7.0,
@@ -5207,7 +5207,7 @@
     {
       "q": 9.0,
       "r": 27.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 10.0,
@@ -5222,67 +5222,67 @@
     {
       "q": 12.0,
       "r": 27.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 13.0,
       "r": 27.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 14.0,
       "r": 27.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 15.0,
       "r": 27.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 16.0,
       "r": 27.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 17.0,
       "r": 27.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 18.0,
       "r": 27.0,
-      "terrain": "forest"
+      "terrain": "plain"
     },
     {
       "q": 19.0,
       "r": 27.0,
-      "terrain": "rainforest"
+      "terrain": "plain"
     },
     {
       "q": 20.0,
       "r": 27.0,
-      "terrain": "hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 21.0,
       "r": 27.0,
-      "terrain": "rainforest_hill"
+      "terrain": "forest_hill"
     },
     {
       "q": 22.0,
       "r": 27.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 23.0,
       "r": 27.0,
-      "terrain": "rainforest"
+      "terrain": "forest"
     },
     {
       "q": 24.0,
       "r": 27.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 25.0,
@@ -5297,7 +5297,7 @@
     {
       "q": 27.0,
       "r": 27.0,
-      "terrain": "forest"
+      "terrain": "rainforest"
     },
     {
       "q": 28.0,

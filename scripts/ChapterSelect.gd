@@ -6,6 +6,8 @@ extends Control
 
 var chapter_progress: Node = null
 var active_battle_resume_button: Button = null
+var _chapter_intro_active := false
+var _debug_intro_policy := false
 
 
 func _ready():
@@ -14,8 +16,23 @@ func _ready():
 		chapter1_open_button.pressed.connect(_on_chapter1_open_button_pressed)
 	back_button.pressed.connect(_on_back_button_pressed)
 	chapter_progress = get_node_or_null("/root/ChapterProgress")
+	var battle_context := get_node_or_null("/root/BattleContext")
+	var campaign_session := true
+	if battle_context != null and battle_context.has_method("is_campaign_session"):
+		campaign_session = bool(battle_context.call("is_campaign_session"))
+		if not campaign_session and battle_context.has_method("begin_campaign_navigation"):
+			# ChapterSelect is campaign UI even when launched directly with F6.
+			# Direct Chapter1Map/DebugStageLauncher launches remain isolated DEBUG_STAGE sessions.
+			battle_context.call("begin_campaign_navigation")
+			campaign_session = true
+	_debug_intro_policy = OS.is_debug_build()
+	print("[ChapterIntroPolicy] debug_build=%s launch_context=%s policy=%s" % [str(_debug_intro_policy), _launch_context_name(battle_context), "DEBUG_SESSION" if _debug_intro_policy else "PERMANENT"])
+	if battle_context != null and not campaign_session:
+		print("[ChapterSelect] campaign navigation unavailable; keeping current context")
+	elif battle_context != null and battle_context.has_method("is_campaign_session"):
+		print("[ChapterSelect] campaign navigation active context=%s" % _launch_context_name(battle_context))
 	if chapter_progress != null and chapter_progress.has_method("reload_from_disk"):
-		chapter_progress.call("reload_from_disk", true)
+		chapter_progress.call("reload_from_disk", campaign_session)
 	if chapter_progress != null and chapter_progress.has_signal("progress_changed"):
 		chapter_progress.progress_changed.connect(_refresh_active_battle_resume_button)
 	_create_active_battle_resume_button()
@@ -28,11 +45,66 @@ func _on_tutorial_card_gui_input(event: InputEvent):
 
 
 func _on_chapter1_open_button_pressed() -> void:
+	if _chapter_intro_active:
+		return
+	var battle_context := get_node_or_null("/root/BattleContext")
+	var session_seen := battle_context != null and battle_context.has_method("has_seen_chapter_intro_this_session") and bool(battle_context.call("has_seen_chapter_intro_this_session", "chapter1"))
+	var permanent_seen := chapter_progress != null and chapter_progress.has_method("has_seen_chapter_intro") and bool(chapter_progress.call("has_seen_chapter_intro", "chapter1"))
+	print("[ChapterIntroPolicy] debug_build=%s launch_context=%s session_intro_seen=%s permanent_intro_seen=%s intro_policy=%s decision=%s" % [str(_debug_intro_policy), _launch_context_name(battle_context), str(session_seen), str(permanent_seen), "DEBUG_SESSION" if _debug_intro_policy else "PERMANENT", "SKIP" if ((_debug_intro_policy and session_seen) or (not _debug_intro_policy and permanent_seen)) else "PLAY"])
+	if _debug_intro_policy:
+		if session_seen:
+			get_tree().change_scene_to_file("res://scenes/Chapter1Map.tscn")
+			return
+		_show_chapter1_intro(ChapterIntroScroll.IntroMode.DEBUG_SESSION)
+		return
+	if permanent_seen:
+		get_tree().change_scene_to_file("res://scenes/Chapter1Map.tscn")
+		return
+	_show_chapter1_intro(ChapterIntroScroll.IntroMode.FIRST_ENTRY)
+
+
+func _show_chapter1_intro(intro_mode: int) -> void:
+	var intro_scene := load("res://scenes/ui/ChapterIntroScroll.tscn") as PackedScene
+	if intro_scene == null:
+		push_error("ChapterSelect cannot load ChapterIntroScroll")
+		return
+	var intro := intro_scene.instantiate()
+	if not intro.has_signal("finished"):
+		push_error("ChapterIntroScroll is missing finished signal")
+		intro.queue_free()
+		return
+	_chapter_intro_active = true
+	if chapter1_open_button != null:
+		chapter1_open_button.disabled = true
+	intro.set("chapter_id", "chapter1")
+	intro.set("intro_mode", int(intro_mode))
+	intro.finished.connect(_on_chapter_intro_finished.bind(intro))
+	add_child(intro)
+	if intro_mode == ChapterIntroScroll.IntroMode.DEBUG_SESSION:
+		print("[CHAPTER_INTRO] mode=DEBUG_SESSION chapter=chapter1")
+	elif intro_mode == ChapterIntroScroll.IntroMode.DEBUG_PREVIEW:
+		print("[CHAPTER_INTRO] mode=DEBUG_PREVIEW chapter=chapter1")
+	else:
+		print("[CHAPTER_INTRO] mode=FIRST_ENTRY chapter=chapter1")
+
+
+func _on_chapter_intro_finished(_result: String, intro: Node) -> void:
+	if not _chapter_intro_active:
+		return
+	_chapter_intro_active = false
+	if is_instance_valid(intro):
+		intro.queue_free()
 	get_tree().change_scene_to_file("res://scenes/Chapter1Map.tscn")
 
 
 func _on_back_button_pressed():
 	get_tree().change_scene_to_file("res://scenes/StartMenu.tscn")
+
+
+func _launch_context_name(battle_context: Node) -> String:
+	if battle_context == null:
+		return "UNAVAILABLE"
+	return String(battle_context.get("launch_context"))
 
 
 func _create_active_battle_resume_button() -> void:

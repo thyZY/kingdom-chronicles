@@ -211,6 +211,9 @@ func _add_preview_fields(container: VBoxContainer, data: Dictionary, heading: St
 	if data.is_empty():
 		return
 	_add_heading(container, heading)
+	var breakdown: Dictionary = data.get("modifier_breakdown", {}) as Dictionary
+	if not breakdown.is_empty():
+		_add_if_present(container, breakdown, "general_flat", "固定攻击加成", "int", Color(0.96, 0.74, 0.35))
 	_add_if_present(container, data, "base_attack", "基础攻击", "int", Color(0.92, 0.93, 0.96))
 	_add_if_present(container, data, "hp_multiplier", "生命完整度修正", "multiplier", Color(0.92, 0.93, 0.96))
 	_add_general_modifier_breakdown(container, data)
@@ -231,6 +234,8 @@ func _add_general_modifier_breakdown(container: VBoxContainer, data: Dictionary)
 	for record_value: Variant in data.get("modifier_records", []):
 		if record_value is Dictionary:
 			var record := record_value as Dictionary
+			if String(record.get("kind", "")) == "fixed_attack" or String(record.get("source", "")) == "player_aura_fixed_attack":
+				continue
 			var source := String(record.get("source", ""))
 			if source in ["general_commander", "general_specialty", "player_troop_mastery", "general_skill"]:
 				general_records.append(record)
@@ -256,6 +261,8 @@ func _add_non_general_tactical_total(container: VBoxContainer, data: Dictionary)
 	for record_value: Variant in data.get("modifier_records", []):
 		if record_value is Dictionary:
 			var record := record_value as Dictionary
+			if String(record.get("kind", "")) == "fixed_attack" or String(record.get("source", "")) == "player_aura_fixed_attack":
+				continue
 			if String(record.get("source", "")) not in ["general_commander", "general_specialty", "player_troop_mastery", "general_skill"]:
 				total += float(record.get("value", 0.0))
 	if not is_zero_approx(total):

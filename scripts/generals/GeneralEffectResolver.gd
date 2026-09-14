@@ -57,6 +57,7 @@ static func collect_attack_context(unit: UnitMarker, registry: GeneralRegistry, 
 		result["base_attack_bonus_percent"] = specialty
 		(result["records"] as Array).append({"source": "general_specialty", "value": specialty})
 	var highest_commander_bonus := 0.0
+	var strongest_commander_record: Dictionary = {}
 	for source_value: Variant in friendly_units:
 		if not (source_value is UnitMarker):
 			continue
@@ -72,9 +73,19 @@ static func collect_attack_context(unit: UnitMarker, registry: GeneralRegistry, 
 		# Commander and specialty are percentage damage modifiers. Multiple
 		# commanders do not stack: only the strongest aura applies.
 		var bonus: float = commander_damage_bonus_percent(int(commander.get("commander", 0)))
-		if bonus > highest_commander_bonus:
+		var general_id := String(commander.get("general_id", ""))
+		var should_replace := bonus > highest_commander_bonus
+		if is_equal_approx(bonus, highest_commander_bonus) and not strongest_commander_record.is_empty():
+			should_replace = general_id < String(strongest_commander_record.get("general_id", ""))
+		if should_replace:
 			highest_commander_bonus = bonus
-			(result["records"] as Array).append({"source": "general_commander", "value": bonus, "general_id": commander.get("general_id", "")})
+			strongest_commander_record = {
+				"source": "general_commander",
+				"value": bonus,
+				"general_id": general_id,
+			}
+	if not strongest_commander_record.is_empty():
+		(result["records"] as Array).append(strongest_commander_record)
 	result["commander_damage_bonus_percent"] = highest_commander_bonus
 	result["base_attack_bonus_percent"] = float(result["base_attack_bonus_percent"]) + highest_commander_bonus
 	for source_value: Variant in friendly_units:
@@ -86,8 +97,15 @@ static func collect_attack_context(unit: UnitMarker, registry: GeneralRegistry, 
 			continue
 		var aura_distance := _hex_distance(Vector2i(source.q, source.r), Vector2i(unit.q, unit.r))
 		if aura_distance >= 1 and aura_distance <= 2:
-			result["general_fixed_attack"] = int(result["general_fixed_attack"]) + int(source_general.get("player_aura_fixed_attack", 10))
-			(result["records"] as Array).append({"source": "player_aura_fixed_attack", "value": int(result["general_fixed_attack"])})
+			var fixed_attack_bonus := int(source_general.get("player_aura_fixed_attack", 10))
+			result["general_fixed_attack"] = int(result["general_fixed_attack"]) + fixed_attack_bonus
+			# This is a flat attack value, not a percentage. Keep its unit
+			# explicit so the percentage collector cannot turn +10 into +1000%.
+			(result["records"] as Array).append({
+				"source": "player_aura_fixed_attack",
+				"value": fixed_attack_bonus,
+				"kind": "fixed_attack",
+			})
 	return result
 
 

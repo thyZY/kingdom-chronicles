@@ -3535,14 +3535,18 @@ func _engineer_screen_position(engineer: UnitMarker) -> Vector2:
 	# full-screen FloatingTooltipRoot. Reuse the same map-canvas -> screen
 	# projection as ScreenFacingUnitLayer, then convert to that root's local
 	# coordinates. Mixing these spaces caused lower-right button drift.
-	var tabletop := get_tree().current_scene as TabletopViewPrototype
-	if tabletop != null and tabletop.floating_tooltip_root != null and is_instance_valid(tabletop.floating_tooltip_root):
+	# Do not statically reference TabletopViewPrototype here.  That scene
+	# preloads GameWorld2D, which owns HexGrid; the type reference would make
+	# Godot re-enter the still-loading PackedScene and report it as Busy.
+	var tabletop: Node = get_tree().current_scene
+	var floating_tooltip_root := tabletop.get("floating_tooltip_root") as Control if tabletop != null else null
+	if tabletop != null and floating_tooltip_root != null and is_instance_valid(floating_tooltip_root):
 		var world_position := engineer.global_position + engineer._visual_offset
-		var map_canvas_position := tabletop.map_world_to_viewport_pixel(world_position)
-		var projection: Dictionary = tabletop.project_map_canvas_to_screen(map_canvas_position)
+		var map_canvas_position: Vector2 = tabletop.call("map_world_to_viewport_pixel", world_position)
+		var projection: Dictionary = tabletop.call("project_map_canvas_to_screen", map_canvas_position) as Dictionary
 		if bool(projection.get("valid", true)):
 			var screen_position: Vector2 = projection.get("screen_position", Vector2.ZERO)
-			return tabletop.floating_tooltip_root.get_global_transform_with_canvas().affine_inverse() * screen_position
+			return floating_tooltip_root.get_global_transform_with_canvas().affine_inverse() * screen_position
 	# Legacy fallback for non-tabletop previews.
 	return engineer.get_global_transform_with_canvas() * engineer._visual_offset
 
@@ -4775,7 +4779,7 @@ func run_cinematic_unit_move(unit: UnitMarker, path_coords: Array[Vector2i], ste
 
 
 func begin_cinematic_screen_audit(moving_unit: UnitMarker) -> void:
-	var layer := get_tree().get_first_node_in_group("screen_facing_unit_layer") as ScreenFacingUnitLayer
+	var layer: Variant = get_tree().get_first_node_in_group("screen_facing_unit_layer")
 	if layer == null or moving_unit == null:
 		return
 	var stationary: UnitMarker = null
@@ -4792,7 +4796,7 @@ func begin_cinematic_screen_audit(moving_unit: UnitMarker) -> void:
 
 
 func end_cinematic_screen_audit() -> Dictionary:
-	var layer := get_tree().get_first_node_in_group("screen_facing_unit_layer") as ScreenFacingUnitLayer
+	var layer: Variant = get_tree().get_first_node_in_group("screen_facing_unit_layer")
 	return layer.end_screen_space_audit() if layer != null else {}
 
 
@@ -4896,7 +4900,7 @@ func prime_cinematic_camera_for_unit(unit: UnitMarker) -> void:
 	# beginning outside the map SubViewport and only becoming drawable after a
 	# long camera catch-up on the player's continue click.
 	camera.position = clamp_camera_world_position(unit.global_position)
-	var screen_layer := get_tree().get_first_node_in_group("screen_facing_unit_layer") as ScreenFacingUnitLayer
+	var screen_layer: Variant = get_tree().get_first_node_in_group("screen_facing_unit_layer")
 	if screen_layer != null:
 		screen_layer.refresh_positions()
 
@@ -5846,6 +5850,14 @@ func _on_end_turn_pressed() -> void:
 		if game_over:
 			return
 		await _run_ai_turn()
+	if game_over:
+		return
+
+	# Stage 1's deadline is a complete-round settlement point. All calls made
+	# during the player, ally, or enemy phase keep the deadline unresolved;
+	# this final check runs after both AI phases and before the next player turn.
+	if _settle_stage1_after_full_round():
+		return
 	if game_over:
 		return
 
@@ -14155,7 +14167,7 @@ func _perform_player_turn_camera_return(reason: String) -> void:
 	print("[PlayerTurnFocus] target_unit_id=%s target_coord=(%d,%d) focus_reason=%s phase_reason=%s camera_position_before=%s camera_position_after=%s zoom_before=%.3f zoom_after=%.3f" % [target.runtime_id, target.q, target.r, target_reason, reason, str(before), str(after), zoom_before, camera.zoom.x if camera != null else 1.0])
 
 
-func is_visual_initialization_ready(screen_layer: ScreenFacingUnitLayer) -> bool:
+func is_visual_initialization_ready(screen_layer: Variant) -> bool:
 	if tile_lookup.is_empty() or fog_of_war == null or not fog_initial_refresh_done:
 		return false
 	if screen_layer == null:
@@ -14165,7 +14177,8 @@ func is_visual_initialization_ready(screen_layer: ScreenFacingUnitLayer) -> bool
 		var unit := unit_value as UnitMarker
 		if unit != null and is_instance_valid(unit) and unit.hp > 0:
 			live_units += 1
-	return screen_layer.proxies.size() >= live_units
+	var proxies_value: Variant = screen_layer.get("proxies")
+	return proxies_value is Dictionary and (proxies_value as Dictionary).size() >= live_units
 
 
 func _stage_restart_log(step: String, details: String = "") -> void:
@@ -14538,7 +14551,7 @@ func _apply_unit_movement_tick(progress: float, unit: UnitMarker, from_position:
 		var request_usec := int(unit.get_meta("cinematic_trace_request_usec", Time.get_ticks_usec()))
 		print("[CinematicTrace] logical_unit_first_position_change usec=%d elapsed_usec=%d unit=%s" % [Time.get_ticks_usec(), Time.get_ticks_usec() - request_usec, unit.runtime_id])
 	unit.position = continuous_position
-	var screen_layer := get_tree().get_first_node_in_group("screen_facing_unit_layer") as ScreenFacingUnitLayer
+	var screen_layer: Variant = get_tree().get_first_node_in_group("screen_facing_unit_layer")
 	if screen_layer == null or not is_instance_valid(screen_layer):
 		return
 	screen_layer.update_unit_movement(unit, continuous_position)
@@ -16254,7 +16267,10 @@ func _perform_attack(attacker: UnitMarker, target: UnitMarker, log_prefix: Strin
 	var damage: int = int(damage_data.get("damage", 1))
 	_print_garrison_damage_reduction_if_applied(damage_data)
 
+	var target_hp_before: int = target.hp
 	_apply_damage_result_to_unit(target, damage_data)
+	_print_combat_modifier_breakdown(attacker, target, damage_data, damage, damage)
+	_print_conscript_damage_audit(attacker, target, damage_data, target_hp_before, target.hp, 1, 1)
 	_apply_combat_post_hit_effects(attacker, target, damage_data)
 	_apply_secondary_profile_damage(attacker, target, damage_data)
 	target.queue_redraw()
@@ -17012,7 +17028,10 @@ func _try_counterattack(defender: UnitMarker, attacker: UnitMarker) -> bool:
 	var damage: int = int(damage_data.get("damage", 1))
 	_print_garrison_damage_reduction_if_applied(damage_data)
 
+	var attacker_hp_before: int = attacker.hp
 	_apply_damage_result_to_unit(attacker, damage_data)
+	_print_combat_modifier_breakdown(defender, attacker, damage_data, damage, damage)
+	_print_conscript_damage_audit(defender, attacker, damage_data, attacker_hp_before, attacker.hp, 1, 1)
 	_apply_combat_post_hit_effects(defender, attacker, damage_data)
 	attacker.queue_redraw()
 	if selected_unit == attacker:
@@ -17200,11 +17219,75 @@ func _try_city_wall_counterattack(attacker: UnitMarker, city_key: String, city_d
 func _apply_damage_result_to_unit(target: UnitMarker, damage_data: Dictionary) -> void:
 	if target == null or not is_instance_valid(target):
 		return
+	# A resolved primary result is single-use. This protects the shared damage
+	# application boundary from duplicate callbacks without changing damage
+	# values or adding a unit-specific damage cap.
+	if bool(damage_data.get("_primary_damage_applied", false)):
+		print("COMBAT_DAMAGE_DUPLICATE_IGNORED target=%s damage=%d" % [target.unit_id, int(damage_data.get("damage", 0))])
+		return
+	damage_data["_primary_damage_applied"] = true
 	var shield_damage: int = maxi(0, int(damage_data.get("shield_damage", 0)))
 	var hp_damage: int = maxi(0, int(damage_data.get("hp_damage", damage_data.get("damage", 0))))
 	target.shield = maxi(0, target.shield - shield_damage)
 	target.apply_hp_damage(hp_damage)
 	_try_begin_boss_transition(target)
+
+
+func _print_combat_modifier_breakdown(attacker: UnitMarker, target: UnitMarker, damage_data: Dictionary, preview_damage: int, actual_damage: int) -> void:
+	if attacker == null or target == null:
+		return
+	var breakdown: Dictionary = damage_data.get("modifier_breakdown", {}) as Dictionary
+	if breakdown.is_empty():
+		return
+	print("[COMBAT_MODIFIER_BREAKDOWN] attacker_id=%s unit_type=%s general_id=%s base_attack=%.4f general_flat=%.4f general_percent=%.4f unit_modifier=%.4f terrain_modifier=%.4f building_modifier=%.4f faction_modifier=%.4f scenario_modifier=%.4f temporary_modifier=%.4f other_modifier=%.4f raw_multiplier=%.4f final_multiplier=%.4f final_attack=%.4f preview_damage=%d actual_damage=%d" % [
+		attacker.runtime_id,
+		attacker.unit_id,
+		attacker.general_id,
+		float(breakdown.get("base_attack", damage_data.get("base_attack", 0.0))),
+		float(breakdown.get("general_flat", 0.0)),
+		float(breakdown.get("general_percent", 0.0)),
+		float(breakdown.get("unit_modifier", 0.0)),
+		float(breakdown.get("terrain_modifier", 0.0)),
+		float(breakdown.get("building_modifier", 0.0)),
+		float(breakdown.get("faction_modifier", 0.0)),
+		float(breakdown.get("scenario_modifier", 1.0)),
+		float(breakdown.get("temporary_modifier", 0.0)),
+		float(breakdown.get("other_modifier", 0.0)),
+		float(breakdown.get("raw_multiplier", 1.0)),
+		float(breakdown.get("final_multiplier", 1.0)),
+		float(breakdown.get("final_attack", 0.0)),
+		preview_damage,
+		actual_damage,
+	])
+
+
+func _print_conscript_damage_audit(attacker: UnitMarker, target: UnitMarker, damage_data: Dictionary, target_hp_before: int, target_hp_after: int, resolve_count: int, apply_count: int) -> void:
+	if attacker == null or target == null or attacker.unit_id != "kingdom_militia":
+		return
+	var profile: Dictionary = damage_data.get("attack_profile", {}) as Dictionary
+	var matchup_modifier := 0.0
+	var general_modifier := 0.0
+	var terrain_modifier := 0.0
+	for record_value: Variant in damage_data.get("modifier_records", []):
+		if typeof(record_value) != TYPE_DICTIONARY:
+			continue
+		var record: Dictionary = record_value as Dictionary
+		var source := String(record.get("source", ""))
+		var value := float(record.get("value", 0.0))
+		if source.begins_with("bonus_vs") or source == "garrison":
+			matchup_modifier += value
+		elif source.contains("general") or source == "attacker_damage_modifier":
+			general_modifier += value
+		elif source == "attacker_terrain" or source == "target_terrain":
+			terrain_modifier += value
+	print("[CONSCRIPT_DAMAGE] attacker_id=%s attacker_type=%s target_id=%s target_type=%s base_attack=%d weapon_damage=%d matchup_modifier=%.4f general_modifier=%.4f skill_modifier=%.4f terrain_modifier=%.4f difficulty_modifier=%.4f critical_modifier=%.4f target_armor=%.4f raw_damage=%.4f final_damage=%d target_hp_before=%d target_hp_after=%d resolve_attack_count=%d apply_damage_count=%d" % [
+		attacker.runtime_id, attacker.unit_id, target.runtime_id, target.unit_id,
+		int(damage_data.get("base_attack", 0)), int(profile.get("attack", damage_data.get("base_attack", 0))),
+		matchup_modifier, general_modifier, float(damage_data.get("skill_multiplier", 1.0)), terrain_modifier,
+		float(damage_data.get("scenario_damage_multiplier", 1.0)), float(damage_data.get("crit_multiplier", 1.0)),
+		float(damage_data.get("effective_armor", 0.0)), float(damage_data.get("raw_damage", 0.0)),
+		int(damage_data.get("damage", 0)), target_hp_before, target_hp_after, resolve_count, apply_count
+	])
 
 
 func _try_begin_boss_transition(unit: UnitMarker) -> void:
@@ -17922,7 +18005,7 @@ func _check_game_over() -> bool:
 			return true
 		var scenario_result: Dictionary = battle_scenario_director.check_scenario_end(turn_number)
 		if bool(scenario_result.get("resolved", false)):
-			_set_scenario_game_over(bool(scenario_result.get("victory", false)), String(scenario_result.get("reason", "战役结束")), "Game Over: Scenario Result")
+			_set_scenario_game_over(bool(scenario_result.get("victory", false)), String(scenario_result.get("reason", "战役结束")), "Game Over: Scenario Result", int(scenario_result.get("star_count", -1)))
 			return true
 		if battle_scenario_director.is_scenario("chapter1_xuanhe_high_bridge"):
 			return false
@@ -17930,6 +18013,8 @@ func _check_game_over() -> bool:
 		if not greenwater.is_empty() and String(greenwater.get("owner", "")) == "clan":
 			_set_scenario_game_over(false, "绿水河前哨已经失守", "Game Over: Greenwater Outpost Captured")
 			return true
+		# Stage 1 is a deadline/objective mission. The generic annihilation rule
+		# is gated below, after the live enemy-city count is known.
 
 	if not victory_check_enabled:
 		if not victory_check_skip_logged:
@@ -17949,6 +18034,20 @@ func _check_game_over() -> bool:
 		print("Victory check: %s" % summary)
 		last_victory_check_summary = summary
 
+	if battle_scenario_director != null and battle_scenario_director.is_scenario("chapter1_greenwater_outpost"):
+		var enemy_unit_count := _combat_unit_count_for_faction("clan")
+		if turn_number < 12:
+			if enemy_city_count <= 0 and enemy_unit_count <= 0:
+				battle_scenario_director.scenario_result_star_count = 3
+				print("[STAGE1_VICTORY_AUDIT] turn=%d trigger=early_total_annihilation victory_reason=enemy_cities_and_units_zero objective_count=pending calculated_stars=3 saved_stars=pending call_path=_check_game_over>stage1_total_annihilation" % turn_number)
+				_set_scenario_game_over(true, "敌军已被完全歼灭", "Game Over: Stage1 Total Annihilation", 3)
+				return true
+			if enemy_city_count <= 0 or enemy_unit_count <= 0:
+				print("[STAGE1_VICTORY_AUDIT] turn=%d trigger=partial_annihilation victory_reason=continue_until_stage1_deadline enemy_city_count=%d enemy_unit_count=%d calculated_stars=pending saved_stars=pending call_path=_check_game_over>stage1_partial_annihilation" % [turn_number, enemy_city_count, enemy_unit_count])
+			return false
+		# Never fall through to the generic enemy-city rule for Stage 1.
+		return false
+
 	if enemy_city_count <= 0:
 		if battle_scenario_director != null:
 			_set_scenario_game_over(true, "绿水河前哨防线已经守住", "Game Over: Scenario Victory")
@@ -17964,6 +18063,26 @@ func _check_game_over() -> bool:
 		return true
 
 	return false
+
+
+func _settle_stage1_after_full_round() -> bool:
+	if game_over or battle_scenario_director == null or not battle_scenario_director.is_scenario("chapter1_greenwater_outpost"):
+		return false
+	var scenario_result: Dictionary = battle_scenario_director.check_scenario_end(turn_number, true)
+	if not bool(scenario_result.get("resolved", false)):
+		return false
+	print("[STAGE1_ROUND_SETTLEMENT] turn=%d phase=after_ally_ai_and_enemy_ai result=%s stars=%d" % [
+		turn_number,
+		"victory" if bool(scenario_result.get("victory", false)) else "defeat",
+		int(scenario_result.get("star_count", 0)),
+	])
+	_set_scenario_game_over(
+		bool(scenario_result.get("victory", false)),
+		String(scenario_result.get("reason", "战役结束")),
+		"Game Over: Stage1 Full Round Settlement",
+		int(scenario_result.get("star_count", -1))
+	)
+	return true
 
 
 func _should_enable_victory_checks(map_data: Dictionary) -> bool:
@@ -18009,6 +18128,16 @@ func _city_count_for_owner(owner: String) -> int:
 	return count
 
 
+func _combat_unit_count_for_faction(faction: String) -> int:
+	var count := 0
+	for lookup: Dictionary in [unit_lookup, engineer_lookup]:
+		for unit_value: Variant in lookup.values():
+			var unit := unit_value as UnitMarker
+			if unit != null and is_instance_valid(unit) and unit.hp > 0 and unit.faction == faction:
+				count += 1
+	return count
+
+
 func _set_game_over(display_text: String, log_text: String) -> void:
 	if battle_scenario_director != null and battle_scenario_director.battle_result_locked:
 		return
@@ -18028,7 +18157,7 @@ func _set_game_over(display_text: String, log_text: String) -> void:
 	print(log_text)
 
 
-func _set_scenario_game_over(victory: bool, reason: String, log_text: String) -> void:
+func _set_scenario_game_over(victory: bool, reason: String, log_text: String, star_count: int = -1) -> void:
 	if battle_scenario_director != null and battle_scenario_director.battle_result_locked:
 		return
 	game_over = true
@@ -18041,7 +18170,7 @@ func _set_scenario_game_over(victory: bool, reason: String, log_text: String) ->
 	if game_over_label != null:
 		game_over_label.hide()
 	if battle_scenario_director != null:
-		battle_scenario_director.show_scenario_result(victory, reason)
+		battle_scenario_director.show_scenario_result(victory, reason, star_count)
 	print(log_text)
 
 

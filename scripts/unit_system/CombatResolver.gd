@@ -56,11 +56,16 @@ func preview(
 		"hit_chance": 1.0 - float(context.get("dodge_chance", 0.0)),
 		"hp_multiplier": float(min_result.get("hp_multiplier", 1.0)),
 		"tactical_total": float(min_result.get("tactical_total", 0.0)),
+		"base_attack": float(min_result.get("base_attack", 0.0)),
+		"fixed_attack": float(min_result.get("fixed_attack", 0.0)),
+		"after_percent_damage": float(min_result.get("after_percent_damage", 0.0)),
+		"after_fixed_damage": float(min_result.get("after_fixed_damage", 0.0)),
 		"effective_armor": float(min_result.get("effective_armor", 0.0)),
 		"skill_multiplier": float(min_result.get("skill_multiplier", 1.0)),
 		"random_range": [RANDOM_MIN, RANDOM_MAX] if bool(profile.get("uses_random", true)) else [1.0, 1.0],
 		"modifier_records": min_result.get("modifier_records", []),
 		"scenario_damage_multiplier": float(min_result.get("scenario_damage_multiplier", 1.0)),
+		"modifier_breakdown": min_result.get("modifier_breakdown", {}),
 		"profile_id": String(profile.get("profile_id", "")),
 		"attack_kind": String(profile.get("kind", "")),
 		"damage_type": String(profile.get("damage_type", "")),
@@ -123,16 +128,26 @@ func resolve(
 	var random_multiplier: float = 1.0
 	if uses_random:
 		random_multiplier = clampf(float(forced.get("random_multiplier", rng.randf_range(RANDOM_MIN, RANDOM_MAX))), RANDOM_MIN, RANDOM_MAX)
+	var after_percent_damage: float
+	var after_fixed_damage: float
 	var raw_damage: float
 	if is_true:
-		raw_damage = float(profile.get("fixed_damage", base_attack))
+		after_percent_damage = float(profile.get("fixed_damage", base_attack))
+		after_fixed_damage = after_percent_damage
+		raw_damage = after_fixed_damage
 	elif is_fixed:
-		raw_damage = float(profile.get("fixed_damage", base_attack)) * (1.0 - effective_armor)
+		after_percent_damage = float(profile.get("fixed_damage", base_attack))
+		after_fixed_damage = after_percent_damage
+		raw_damage = after_fixed_damage * (1.0 - effective_armor)
 	else:
-		raw_damage = (
-			(base_attack + fixed_attack)
+		after_percent_damage = (
+			base_attack
 			* hp_multiplier
 			* maxf(0.0, 1.0 + tactical_total)
+		)
+		after_fixed_damage = after_percent_damage + fixed_attack
+		raw_damage = (
+			after_fixed_damage
 			* skill_multiplier
 			* crit_multiplier
 			* (1.0 - effective_armor)
@@ -171,6 +186,8 @@ func resolve(
 		"shield_damage": shield_damage,
 		"base_attack": base_attack,
 		"fixed_attack": fixed_attack,
+		"after_percent_damage": after_percent_damage,
+		"after_fixed_damage": after_fixed_damage,
 		"hp_multiplier": hp_multiplier,
 		"tactical_total": tactical_total,
 		"skill_multiplier": skill_multiplier,
@@ -189,11 +206,104 @@ func resolve(
 		"can_crit": can_crit,
 		"uses_random": uses_random,
 	}
+	result["modifier_breakdown"] = _build_modifier_breakdown(
+		attacker,
+		profile,
+		context,
+		ability_modifiers,
+		modifiers,
+		base_attack,
+		fixed_attack,
+		after_percent_damage,
+		after_fixed_damage,
+		hp_multiplier,
+		skill_multiplier,
+		crit_multiplier,
+		effective_armor,
+		random_multiplier,
+		raw_damage,
+		damage
+	)
 	if not bool(forced.get("skip_post_hit", false)):
 		result["post_hit_effects"] = AbilityRegistry.build_post_hit_effects(attacker, target, result, context, rng, forced.get("ability_rolls", {}))
 	else:
 		result["post_hit_effects"] = []
 	return result
+
+
+func _build_modifier_breakdown(
+	_attacker: Dictionary,
+	_profile: Dictionary,
+	_context: Dictionary,
+	_ability_modifiers: Dictionary,
+	modifiers: Dictionary,
+	base_attack: float,
+	fixed_attack: float,
+	after_percent_damage: float,
+	after_fixed_damage: float,
+	hp_multiplier: float,
+	skill_multiplier: float,
+	crit_multiplier: float,
+	effective_armor: float,
+	random_multiplier: float,
+	raw_damage: float,
+	damage: int
+) -> Dictionary:
+	var general_percent := 0.0
+	var unit_modifier := 0.0
+	var terrain_modifier := 0.0
+	var building_modifier := 0.0
+	var faction_modifier := 0.0
+	var temporary_modifier := 0.0
+	var other_modifier := 0.0
+	var general_sources := ["general_commander", "general_specialty", "player_troop_mastery", "general_skill"]
+	for record_value: Variant in modifiers.get("records", []):
+		if typeof(record_value) != TYPE_DICTIONARY:
+			continue
+		var record := record_value as Dictionary
+		var source := String(record.get("source", ""))
+		if String(record.get("kind", "")) == "fixed_attack" or source == "player_aura_fixed_attack":
+			continue
+		var value := float(record.get("value", 0.0))
+		if source in general_sources or source.contains("general"):
+			general_percent += value
+		elif source == "attacker_damage_modifier":
+			unit_modifier += value
+		elif source in ["attacker_terrain", "target_terrain"]:
+			terrain_modifier += value
+		elif source in ["attacker_fortification", "target_fortification", "garrison"]:
+			building_modifier += value
+		elif source == "navy_vs_land":
+			faction_modifier += value
+		elif source in ["morale_attack", "morale_damage_taken", "vulnerable", "transport_state"]:
+			temporary_modifier += value
+		else:
+			other_modifier += value
+	var tactical_total := float(modifiers.get("total", 0.0))
+	return {
+		"base_attack": base_attack,
+		"general_flat": fixed_attack,
+		"general_percent": general_percent,
+		"unit_modifier": unit_modifier,
+		"terrain_modifier": terrain_modifier,
+		"building_modifier": building_modifier,
+		"faction_modifier": faction_modifier,
+		"scenario_modifier": float(_context.get("scenario_damage_multiplier", 1.0)),
+		"temporary_modifier": temporary_modifier,
+		"other_modifier": other_modifier,
+		"raw_multiplier": 1.0 + tactical_total,
+		"final_multiplier": raw_damage / maxf(after_fixed_damage, 0.0001),
+		"final_attack": after_fixed_damage,
+		"final_damage": damage,
+		"after_percent_damage": after_percent_damage,
+		"after_fixed_damage": after_fixed_damage,
+		"hp_multiplier": hp_multiplier,
+		"skill_multiplier": skill_multiplier,
+		"crit_multiplier": crit_multiplier,
+		"effective_armor": effective_armor,
+		"random_multiplier": random_multiplier,
+		"fixed_ability_attack": float(_ability_modifiers.get("fixed_attack", 0.0)),
+	}
 
 
 static func health_multiplier(current_hp: int, max_hp: int) -> float:
