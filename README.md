@@ -6,15 +6,19 @@
 
 ## Quick Play
 
-🎮 [Download Windows Demo v0.1.0](https://github.com/thyZY/kingdom-chronicles/releases/download/v0.1.0-demo/Kingdom_Chronicles_Demo_v0.1.0_Windows.zip)
+🎮 [Download Windows Demo v0.11](https://github.com/thyZY/kingdom-chronicles/releases/download/v0.11.0-demo/Kingdom_Chronicles_Demo_v0.11_Windows.zip)
 
-📦 [View Release Page](https://github.com/thyZY/kingdom-chronicles/releases/tag/v0.1.0-demo)
+📦 [View Demo v0.11 Release](https://github.com/thyZY/kingdom-chronicles/releases/tag/v0.11.0-demo)
+
+Previous release:
+
+- [Demo v0.1.0](https://github.com/thyZY/kingdom-chronicles/releases/tag/v0.1.0-demo)
 
 ## Overview
 
 **Kingdom Chronicles** is a hex-based turn-based strategy game set in an original fictional world.
 
-Players command troops across campaign maps, assign generals, manage cities and provinces, and complete scenario-specific strategic objectives. The current version includes the core systems of the first campaign chapter and is available as a playable PC demo.
+Players command troops across campaign maps, assign generals, manage cities and provinces, and complete scenario-specific strategic objectives. The current v0.11 demo includes the core systems of Chapter 1, an updated campaign map, chapter intro presentation, scenario unlocking and star-rating flow, combat, city and province management, general systems, and persistent campaign progress.
 
 ## Screenshots
 
@@ -121,6 +125,8 @@ AI-generated code and assets were tested, reviewed, selected, and modified befor
 ## Project Status
 
 Current status: **Playable Demo / In Active Development**
+
+Current release: **v0.11**
 
 The core demo for the first campaign chapter is complete. Planned future work includes:
 

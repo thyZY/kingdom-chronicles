@@ -6,15 +6,19 @@
 
 ## 快速体验
 
-🎮 [下载 Windows Demo v0.1.0](https://github.com/thyZY/kingdom-chronicles/releases/download/v0.1.0-demo/Kingdom_Chronicles_Demo_v0.1.0_Windows.zip)
+🎮 [下载 Windows Demo v0.11](https://github.com/thyZY/kingdom-chronicles/releases/download/v0.11.0-demo/Kingdom_Chronicles_Demo_v0.11_Windows.zip)
 
-📦 [查看 Release 页面](https://github.com/thyZY/kingdom-chronicles/releases/tag/v0.1.0-demo)
+📦 [查看 Demo v0.11 Release](https://github.com/thyZY/kingdom-chronicles/releases/tag/v0.11.0-demo)
+
+历史版本：
+
+- [Demo v0.1.0](https://github.com/thyZY/kingdom-chronicles/releases/tag/v0.1.0-demo)
 
 ## 项目简介
 
 《王国战记》是一款以原创架空世界为背景的六边格回合制策略游戏。
 
-玩家需要在不同战役地图中调遣部队、配置将领、经营城市与行省，并围绕不同战略目标完成关卡。当前版本主要完成第一章战役以及核心策略系统，是一个可以实际游玩的 PC Demo。
+玩家需要在不同战役地图中调遣部队、配置将领、经营城市与行省，并围绕不同战略目标完成关卡。当前 v0.11 Demo 已包含第一章核心战役内容，并进一步完善了章节剧情演出、战役地图、关卡解锁与星级展示、战斗系统、城市与行省经营、将领系统及战役进度保存。
 
 ## 游戏截图
 
@@ -121,6 +125,8 @@ AI 产出的代码与素材均经过人工测试、筛选和修改后再集成�
 ## 项目状态
 
 当前状态：**Playable Demo / 持续开发中**
+
+当前公开版本：**v0.11**
 
 已完成第一章核心 Demo，后续计划继续扩展：
 
